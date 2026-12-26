@@ -2,4 +2,19 @@
 import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+	vite: {
+		css: {
+			transformer: 'lightningcss',
+			lightningcss: {
+				targets: {
+					safari: 15 << 16,
+					chrome: 110 << 16,
+				},
+			},
+		},
+		build: {
+			cssMinify: false,
+		},
+	},
+});

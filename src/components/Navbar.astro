@@ -1,4 +1,6 @@
 ---
+import ThemeToggle from './ThemeToggle.astro';
+
 const navItems = [
 	{ label: 'About', href: '#about', id: 'about' },
 	{ label: 'Skills', href: '#skills', id: 'skills' },
@@ -27,10 +29,9 @@ const navItems = [
 		</ul>
 
 		<div class="navbar-actions">
-			<!-- Placeholder slot for Theme Toggle (implemented in Task 3) -->
 			<div class="theme-toggle-slot" data-theme-toggle-slot>
 				<slot name="theme-toggle">
-					<span class="theme-toggle-placeholder" aria-hidden="true"></span>
+					<ThemeToggle />
 				</slot>
 			</div>
 
@@ -175,7 +176,7 @@ const navItems = [
 		}
 	});
 
-	// Active section indicator via IntersectionObserver
+	// Active section indicator via IntersectionObserver + top-of-page reset
 	function setActiveSection(sectionId: string | null) {
 		navLinks.forEach((link) => {
 			const isActive = sectionId !== null && link.dataset.navLink === sectionId;
@@ -192,10 +193,16 @@ const navItems = [
 	const sections = sectionIds
 		.map((id) => document.getElementById(id))
 		.filter((el): el is HTMLElement => el !== null);
+	const visibilityMap = new Map<string, number>();
+	let ignoreTopClearUntil = 0;
+
+	function isInHeroOrTop(): boolean {
+		const firstSection = sections[0];
+		if (!firstSection) return window.scrollY < 160;
+		return window.scrollY < 160 || firstSection.getBoundingClientRect().top > window.innerHeight * 0.6;
+	}
 
 	if (sections.length > 0 && 'IntersectionObserver' in window) {
-		const visibilityMap = new Map<string, number>();
-
 		const observer = new IntersectionObserver(
 			(entries) => {
 				entries.forEach((entry) => {
@@ -206,8 +213,8 @@ const navItems = [
 					}
 				});
 
-				if (visibilityMap.size === 0) {
-					if (window.scrollY < 200) {
+				if (visibilityMap.size === 0 || (isInHeroOrTop() && Date.now() > ignoreTopClearUntil)) {
+					if (isInHeroOrTop() && Date.now() > ignoreTopClearUntil) {
 						setActiveSection(null);
 					}
 					return;
@@ -233,11 +240,28 @@ const navItems = [
 		sections.forEach((section) => observer.observe(section));
 	}
 
+	// Ensure Home key / fast scroll back to hero always clears active indicator
+	let scrollRaf = 0;
+	window.addEventListener(
+		'scroll',
+		() => {
+			if (scrollRaf) return;
+			scrollRaf = window.requestAnimationFrame(() => {
+				scrollRaf = 0;
+				if (Date.now() > ignoreTopClearUntil && isInHeroOrTop()) {
+					setActiveSection(null);
+				}
+			});
+		},
+		{ passive: true }
+	);
+
 	// Highlight immediately on nav click
 	navLinks.forEach((link) => {
 		link.addEventListener('click', () => {
 			const targetId = link.dataset.navLink ?? null;
 			if (targetId) {
+				ignoreTopClearUntil = Date.now() + 700;
 				setActiveSection(targetId);
 			}
 		});
@@ -267,8 +291,8 @@ const navItems = [
 		padding: var(--space-8) var(--space-16);
 		border-radius: var(--radius-full);
 		background-color: var(--color-glass);
-		backdrop-filter: blur(var(--blur-glass));
 		-webkit-backdrop-filter: blur(var(--blur-glass));
+		backdrop-filter: blur(var(--blur-glass));
 		border: var(--border-default) solid var(--color-border);
 		box-shadow: var(--shadow-m);
 	}
@@ -277,8 +301,8 @@ const navItems = [
 	@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
 		.navbar {
 			background-color: var(--color-glass-fallback);
-			backdrop-filter: none;
 			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
 		}
 	}
 
@@ -353,14 +377,6 @@ const navItems = [
 		justify-content: center;
 	}
 
-	.theme-toggle-placeholder {
-		width: 56px;
-		height: var(--space-32);
-		border-radius: var(--radius-full);
-		background-color: var(--color-surface);
-		border: var(--border-default) solid var(--color-border);
-	}
-
 	.menu-toggle,
 	.menu-close {
 		display: none;
@@ -393,7 +409,7 @@ const navItems = [
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-16);
-		padding: var(--space-8) var(--space-12) var(--space-24);
+		padding: var(--space-8) var(--space-16) var(--space-24);
 		border-radius: var(--radius-l);
 		background-color: var(--color-glass-fallback);
 		border: var(--border-default) solid var(--color-border);

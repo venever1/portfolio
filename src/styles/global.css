@@ -117,3 +117,53 @@ pre {
 	white-space: nowrap;
 	border: 0;
 }
+
+/* Theme reveal via View Transitions API: circle from toggle, 600ms, 40px feather (DESIGN.md §7) */
+@property --vt-radius {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+
+html.is-theme-transitioning::view-transition-old(root),
+html.is-theme-transitioning::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+html.is-theme-transitioning::view-transition-old(root) {
+	z-index: 1;
+}
+
+html.is-theme-transitioning::view-transition-new(root) {
+	z-index: 2;
+	-webkit-mask-image: radial-gradient(
+		circle at var(--vt-x, 50%) var(--vt-y, 50%),
+		#000 calc(var(--vt-radius) - 40px),
+		transparent var(--vt-radius)
+	);
+	mask-image: radial-gradient(
+		circle at var(--vt-x, 50%) var(--vt-y, 50%),
+		#000 calc(var(--vt-radius) - 40px),
+		transparent var(--vt-radius)
+	);
+	animation: theme-circle-reveal var(--duration-reveal) var(--ease-in-out) forwards;
+}
+
+@keyframes theme-circle-reveal {
+	from {
+		--vt-radius: 0px;
+	}
+	to {
+		--vt-radius: var(--vt-end-radius, 150vmax);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.is-theme-transitioning::view-transition-old(root),
+	html.is-theme-transitioning::view-transition-new(root) {
+		animation: none;
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+}

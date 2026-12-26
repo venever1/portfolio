@@ -1,0 +1,206 @@
+---
+// Theme toggle capsule (56x32 inside 56x44 touch target — DESIGN.md §5 & §7)
+---
+
+<button
+	type="button"
+	class="theme-toggle"
+	data-theme-toggle
+	aria-label="Switch to dark mode"
+	aria-pressed="false"
+>
+	<span class="theme-toggle-track" aria-hidden="true">
+		<span class="theme-toggle-knob">
+			<!-- Sun icon (Light mode) -->
+			<svg
+				class="icon-sun"
+				width="14"
+				height="14"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.75"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			>
+				<circle cx="12" cy="12" r="4" />
+				<path d="M12 2v2" />
+				<path d="M12 20v2" />
+				<path d="m4.93 4.93 1.41 1.41" />
+				<path d="m17.66 17.66 1.41 1.41" />
+				<path d="M2 12h2" />
+				<path d="M20 12h2" />
+				<path d="m6.34 17.66-1.41 1.41" />
+				<path d="m19.07 4.93-1.41 1.41" />
+			</svg>
+			<!-- Moon icon (Dark mode) -->
+			<svg
+				class="icon-moon"
+				width="14"
+				height="14"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.75"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			>
+				<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+			</svg>
+		</span>
+	</span>
+</button>
+
+<script>
+	const root = document.documentElement;
+	const toggles = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+	const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+	const FEATHER_PX = 40;
+
+	type Theme = 'light' | 'dark';
+
+	function getCurrentTheme(): Theme {
+		return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+	}
+
+	function syncToggleState(theme: Theme) {
+		const isDark = theme === 'dark';
+		toggles.forEach((btn) => {
+			btn.setAttribute('aria-pressed', String(isDark));
+			btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+		});
+	}
+
+	function applyTheme(theme: Theme) {
+		root.setAttribute('data-theme', theme);
+		try {
+			localStorage.setItem('theme', theme);
+		} catch {
+			// Ignore storage errors (private mode, blocked storage)
+		}
+		syncToggleState(theme);
+	}
+
+	function handleToggle(event: MouseEvent) {
+		const trigger = event.currentTarget as HTMLButtonElement;
+		const next: Theme = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+
+		const canTransition =
+			typeof document.startViewTransition === 'function' && !reducedMotionMq.matches;
+
+		if (!canTransition) {
+			applyTheme(next);
+			return;
+		}
+
+		const rect = trigger.getBoundingClientRect();
+		const x = rect.left + rect.width / 2;
+		const y = rect.top + rect.height / 2;
+		const endRadius =
+			Math.hypot(
+				Math.max(x, window.innerWidth - x),
+				Math.max(y, window.innerHeight - y)
+			) + FEATHER_PX;
+
+		root.style.setProperty('--vt-x', `${x}px`);
+		root.style.setProperty('--vt-y', `${y}px`);
+		root.style.setProperty('--vt-end-radius', `${endRadius}px`);
+		root.classList.add('is-theme-transitioning');
+
+		const transition = document.startViewTransition(() => {
+			applyTheme(next);
+		});
+
+		transition.finished.finally(() => {
+			root.classList.remove('is-theme-transitioning');
+			root.style.removeProperty('--vt-x');
+			root.style.removeProperty('--vt-y');
+			root.style.removeProperty('--vt-end-radius');
+		});
+	}
+
+	// Sync initial ARIA state with the theme already set by the inline <head> script
+	syncToggleState(getCurrentTheme());
+
+	toggles.forEach((btn) => {
+		btn.addEventListener('click', handleToggle);
+	});
+</script>
+
+<style>
+	.theme-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 56px;
+		height: var(--touch-target);
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-full);
+		background: transparent;
+		cursor: pointer;
+		flex-shrink: 0;
+	}
+
+	.theme-toggle-track {
+		position: relative;
+		display: flex;
+		align-items: center;
+		width: 56px;
+		height: var(--space-32);
+		padding: 3px;
+		border-radius: var(--radius-full);
+		background-color: var(--color-surface);
+		border: var(--border-default) solid var(--color-border-strong);
+		transition:
+			background-color var(--duration-toggle) var(--ease-out),
+			border-color var(--duration-toggle) var(--ease-out);
+	}
+
+	.theme-toggle:hover .theme-toggle-track {
+		border-color: var(--color-primary);
+	}
+
+	.theme-toggle-knob {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		border-radius: var(--radius-full);
+		background-color: var(--color-surface-raised);
+		color: var(--color-primary);
+		box-shadow: var(--shadow-s);
+		transform: translateX(0);
+		transition: transform var(--duration-toggle) var(--ease-out);
+	}
+
+	:global([data-theme="dark"]) .theme-toggle-knob {
+		transform: translateX(24px);
+		background-color: var(--color-primary);
+		color: var(--color-on-primary);
+	}
+
+	.icon-sun {
+		display: block;
+	}
+
+	.icon-moon {
+		display: none;
+	}
+
+	:global([data-theme="dark"]) .icon-sun {
+		display: none;
+	}
+
+	:global([data-theme="dark"]) .icon-moon {
+		display: block;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.theme-toggle-track,
+		.theme-toggle-knob {
+			transition: none;
+		}
+	}
+</style>

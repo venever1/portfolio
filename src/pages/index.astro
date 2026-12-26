@@ -15,16 +15,8 @@ const tempSections = [
 		<p class="kicker">VENDEV · TASK 2 NAVBAR CHECK</p>
 		<h1 id="temp-title" class="type-display">Floating Navbar &amp; Mobile Menu</h1>
 		<p class="lead">
-			Scroll down to verify the active section indicator, glass blur/fallback, and mobile menu close behavior (Escape, link click, or close button).
+			Scroll down to verify the active section indicator, glass blur/fallback, mobile menu close behavior, and the navbar theme toggle with circular View Transitions reveal.
 		</p>
-		<button
-			type="button"
-			id="temp-theme-toggle"
-			class="temp-toggle"
-			aria-pressed="false"
-		>
-			Switch to Dark
-		</button>
 	</section>
 
 	{
@@ -36,19 +28,6 @@ const tempSections = [
 		))
 	}
 </Layout>
-
-<script>
-	const btn = document.getElementById('temp-theme-toggle');
-	const root = document.documentElement;
-
-	btn?.addEventListener('click', () => {
-		const isDark = root.getAttribute('data-theme') === 'dark';
-		const next = isDark ? 'light' : 'dark';
-		root.setAttribute('data-theme', next);
-		btn.setAttribute('aria-pressed', String(!isDark));
-		btn.textContent = next === 'dark' ? 'Switch to Light' : 'Switch to Dark';
-	});
-</script>
 
 <style>
 	.hero-temp {
@@ -88,20 +67,6 @@ const tempSections = [
 		line-height: var(--text-body-lh);
 		color: var(--color-text-muted);
 		max-width: 60ch;
-	}
-
-	.temp-toggle {
-		margin-top: var(--space-8);
-		min-height: var(--touch-target);
-		padding: var(--space-8) var(--space-16);
-		border-radius: var(--radius-m);
-		background-color: var(--color-surface-raised);
-		color: var(--color-text);
-		border: var(--border-default) solid var(--color-border-strong);
-		font-size: var(--text-body-sm-size);
-		line-height: var(--text-body-sm-lh);
-		font-weight: var(--weight-semibold);
-		cursor: pointer;
 	}
 
 	.temp-section {

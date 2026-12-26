@@ -1,17 +1,17 @@
 ---
 const BRAND: Record<string, string> = {
 	nextjs: 'var(--brand-nextjs)',
-	typescript: '#3178C6',
-	prisma: '#2A3547',
+	typescript: 'var(--logo-typescript, #3178C6)',
+	prisma: 'var(--logo-prisma, #2A3547)',
 	supabase: 'var(--brand-supabase)',
 	postgresql: 'var(--brand-postgresql)',
-	arduino: '#00878F',
+	arduino: 'var(--logo-arduino, #00878F)',
 	python: 'var(--brand-python)',
-	pandas: '#150458',
-	numpy: '#013243',
+	pandas: 'var(--logo-pandas, #150458)',
+	numpy: 'var(--logo-numpy, #013243)',
 	scikitlearn: '#F7931E',
 	figma: '#F24E1E',
-	mysql: '#00618A',
+	mysql: 'var(--logo-mysql, #00618A)',
 };
 
 const LOGO_LABEL: Record<string, string> = {
@@ -206,6 +206,15 @@ const moreLabel = `View ${extraCount} More Projects`;
 <style>
 	.projects {
 		scroll-margin-top: 104px;
+	}
+
+	/* Logo berwarna gelap diterangkan di dark mode biar tetap terlihat */
+	:global([data-theme='dark']) .projects {
+		--logo-prisma: #E7EEEA;
+		--logo-pandas: #B7A8F0;
+		--logo-numpy: #6FA8DC;
+		--logo-mysql: #5FB3D9;
+		--brand-postgresql: #7FA8D9;
 	}
 
 	.projects-inner {

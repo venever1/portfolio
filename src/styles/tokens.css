@@ -153,7 +153,9 @@
 	--weight-bold: 700;
 
 	/* Spacing (Collection: Sizes) */
+	--space-4: 0.25rem; /* 4px */
 	--space-8: 0.5rem; /* 8px */
+	--space-12: 0.75rem; /* 12px */
 	--space-16: 1rem; /* 16px */
 	--space-24: 1.5rem; /* 24px */
 	--space-32: 2rem; /* 32px */
@@ -163,6 +165,10 @@
 	--space-80: 5rem; /* 80px */
 	--space-96: 6rem; /* 96px */
 	--space-128: 8rem; /* 128px */
+
+	/* Page container: satu garis kiri untuk Hero dan semua section */
+	--page-max: 1440px;
+	--page-gutter: 120px;
 
 	/* Radius */
 	--radius-s: 4px;

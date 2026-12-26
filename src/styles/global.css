@@ -75,23 +75,27 @@ pre {
 	outline-offset: 2px;
 }
 
-/* Shared section container: aligns About, Skills, Projects titles in one vertical line.
-   padding-block 48 desktop / 28 mobile => 96 / 56 gap between adjacent sections. */
+/* Container bersama: Hero dan semua section memakai garis kiri yang sama.
+   padding-block 48 desktop / 28 mobile => jarak antar section 96 / 56. */
 .section-container {
-	max-width: 1440px;
+	max-width: var(--page-max);
 	margin: 0 auto;
-	padding: var(--space-48) var(--space-120);
+	padding: var(--space-48) var(--page-gutter);
 }
 
 @media (max-width: 1100px) {
-	.section-container {
-		padding: var(--space-48) var(--space-48);
+	:root {
+		--page-gutter: 48px;
 	}
 }
 
 @media (max-width: 820px) {
+	:root {
+		--page-gutter: 20px;
+	}
+
 	.section-container {
-		padding: 28px var(--space-16);
+		padding-block: 28px;
 	}
 }
 

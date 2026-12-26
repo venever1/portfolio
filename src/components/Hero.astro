@@ -125,9 +125,9 @@ const socials = [
 
 <style>
 	.hero {
-		max-width: 1440px;
+		max-width: var(--page-max);
 		margin: 0 auto;
-		padding: 144px 120px var(--space-96);
+		padding: 144px var(--page-gutter) var(--space-96);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 320px;
 		grid-template-areas:
@@ -349,7 +349,7 @@ const socials = [
 	/* Tablet adjustment */
 	@media (max-width: 1100px) {
 		.hero {
-			padding: 136px var(--space-48) var(--space-80);
+			padding: 136px var(--page-gutter) var(--space-80);
 			column-gap: var(--space-40);
 		}
 	}
@@ -367,7 +367,7 @@ const socials = [
 				'actions  actions';
 			column-gap: var(--space-16);
 			row-gap: 0;
-			padding: 112px 20px var(--space-48);
+			padding: 112px var(--page-gutter) var(--space-48);
 		}
 
 		.hero-portrait-wrap {

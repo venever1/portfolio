@@ -1,0 +1,462 @@
+---
+const cvHref = '/CV%20-%20Roven%20Angger%20Djuha%20Al%20Haq.pdf';
+
+const socials = [
+	{
+		name: 'GitHub',
+		label: 'GitHub profile',
+		href: 'https://github.com/venever1',
+		brandClass: 'social-github',
+		external: true,
+		path: 'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',
+	},
+	{
+		name: 'LinkedIn',
+		label: 'LinkedIn profile',
+		href: 'https://linkedin.com/in/rovenangger',
+		brandClass: 'social-linkedin',
+		external: true,
+		path: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
+	},
+	{
+		name: 'Gmail',
+		label: 'Send email to rovenangger@proton.me',
+		href: 'mailto:rovenangger@proton.me',
+		brandClass: 'social-gmail',
+		external: false,
+		path: 'M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z',
+	},
+];
+---
+
+<section id="top" class="hero" aria-labelledby="hero-name">
+	<div class="hero-portrait-wrap">
+		<button
+			type="button"
+			class="portrait-btn"
+			data-portrait-toggle
+			aria-pressed="false"
+			aria-label="Switch profile photo"
+		>
+			<img
+				src="/images/Photo-Hero/Photo-A.webp"
+				alt="Portrait of Roven Angger Djuha Al Haq"
+				width="320"
+				height="400"
+				class="portrait-img portrait-a"
+				loading="eager"
+				decoding="async"
+			/>
+			<img
+				src="/images/Photo-Hero/Photo-B.webp"
+				alt=""
+				width="320"
+				height="400"
+				class="portrait-img portrait-b"
+				aria-hidden="true"
+				loading="eager"
+				decoding="async"
+			/>
+		</button>
+	</div>
+
+	<p class="hero-kicker">VENDEV · MECHATRONICS &amp; AI STUDENT</p>
+
+	<h1 id="hero-name" class="hero-name">Roven Angger Djuha Al Haq</h1>
+
+	<p class="hero-role">Mechatronics &amp; AI Student</p>
+
+	<p class="hero-headline">
+		Turning ideas into <span class="hero-accent">intelligent</span> software.
+	</p>
+
+	<p class="hero-description">
+		Mechatronics &amp; AI student at Universitas Pendidikan Indonesia specializing in Full-Stack Web Development, Machine Learning, and IoT. From building custom web platforms like the Auto 2000 Cikampek portal to developing award-winning AgroIoT solutions, I turn complex ideas into practical, user-focused technology.
+	</p>
+
+	<div class="hero-actions">
+		<a href="#projects" class="btn btn-primary">View Projects</a>
+		<a href="#contact" class="btn btn-secondary hero-action-contact">Contact Me</a>
+		<a
+			href={cvHref}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="btn btn-secondary hero-action-cv"
+		>
+			View CV
+		</a>
+	</div>
+
+	<div class="hero-social" aria-label="Social links">
+		{
+			socials.map((item) => (
+				<a
+					href={item.href}
+					class={`social-link ${item.brandClass}`}
+					aria-label={item.label}
+					title={item.name}
+					target={item.external ? '_blank' : undefined}
+					rel={item.external ? 'noopener noreferrer' : undefined}
+				>
+					<svg
+						width="22"
+						height="22"
+						viewBox="0 0 24 24"
+						fill="currentColor"
+						aria-hidden="true"
+					>
+						<path d={item.path} />
+					</svg>
+				</a>
+			))
+		}
+	</div>
+</section>
+
+<script>
+	const portraitBtns = document.querySelectorAll<HTMLButtonElement>('[data-portrait-toggle]');
+
+	portraitBtns.forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const isAlt = btn.classList.toggle('is-alt');
+			btn.setAttribute('aria-pressed', String(isAlt));
+		});
+	});
+</script>
+
+<style>
+	.hero {
+		max-width: 1440px;
+		margin: 0 auto;
+		padding: 144px 120px var(--space-96);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 320px;
+		grid-template-areas:
+			'kicker   portrait'
+			'name     portrait'
+			'headline portrait'
+			'desc     portrait'
+			'actions  portrait'
+			'social   portrait';
+		column-gap: var(--space-64);
+		align-content: start;
+		align-items: start;
+	}
+
+	.hero-portrait-wrap {
+		grid-area: portrait;
+		align-self: center;
+		display: flex;
+		justify-content: flex-end;
+	}
+
+	.portrait-btn {
+		position: relative;
+		width: 320px;
+		height: 400px;
+		padding: 0;
+		border: var(--border-default) solid var(--color-border);
+		border-radius: var(--radius-l);
+		overflow: hidden;
+		background-color: var(--color-surface);
+		box-shadow: var(--shadow-m);
+		cursor: pointer;
+		flex-shrink: 0;
+	}
+
+	.portrait-img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top center;
+		transition: opacity var(--duration-portrait) var(--ease-out);
+	}
+
+	.portrait-a {
+		opacity: 1;
+	}
+
+	.portrait-b {
+		opacity: 0;
+	}
+
+	.portrait-btn.is-alt .portrait-a {
+		opacity: 0;
+	}
+
+	.portrait-btn.is-alt .portrait-b {
+		opacity: 1;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.portrait-btn:hover .portrait-a {
+			opacity: 0;
+		}
+
+		.portrait-btn:hover .portrait-b {
+			opacity: 1;
+		}
+
+		.portrait-btn.is-alt:hover .portrait-a {
+			opacity: 1;
+		}
+
+		.portrait-btn.is-alt:hover .portrait-b {
+			opacity: 0;
+		}
+	}
+
+	.hero-kicker {
+		grid-area: kicker;
+		font-family: var(--font-mono);
+		font-size: var(--text-caption-size);
+		line-height: var(--text-caption-lh);
+		letter-spacing: 0.06em;
+		color: var(--color-primary);
+		margin-bottom: var(--space-16);
+	}
+
+	.hero-name {
+		grid-area: name;
+		font-family: var(--font-heading);
+		font-size: var(--text-display-size);
+		line-height: var(--text-display-lh);
+		font-weight: var(--weight-bold);
+		color: var(--color-text);
+		margin-bottom: var(--space-16);
+	}
+
+	.hero-role {
+		display: none;
+		font-family: var(--font-body);
+		font-size: var(--text-body-sm-size);
+		line-height: var(--text-body-sm-lh);
+		color: var(--color-text-muted);
+	}
+
+	.hero-headline {
+		grid-area: headline;
+		font-family: var(--font-heading);
+		font-size: var(--text-h2-size);
+		line-height: var(--text-h2-lh);
+		font-weight: var(--weight-bold);
+		color: var(--color-text);
+		margin-bottom: var(--space-16);
+		max-width: 24ch;
+	}
+
+	.hero-accent {
+		color: var(--color-accent);
+	}
+
+	.hero-description {
+		grid-area: desc;
+		font-family: var(--font-body);
+		font-size: var(--text-body-size);
+		line-height: var(--text-body-lh);
+		color: var(--color-text-muted);
+		max-width: 58ch;
+		margin-bottom: var(--space-32);
+	}
+
+	.hero-actions {
+		grid-area: actions;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-16);
+		margin-bottom: var(--space-24);
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: var(--touch-target);
+		padding: 0 var(--space-24);
+		border-radius: var(--radius-m);
+		font-family: var(--font-body);
+		font-size: var(--text-body-sm-size);
+		line-height: var(--text-body-sm-lh);
+		font-weight: var(--weight-semibold);
+		text-decoration: none;
+		white-space: nowrap;
+		transition:
+			background-color var(--duration-toggle) var(--ease-out),
+			border-color var(--duration-toggle) var(--ease-out),
+			color var(--duration-toggle) var(--ease-out);
+	}
+
+	.btn-primary {
+		background-color: var(--color-primary);
+		color: var(--color-on-primary);
+		border: var(--border-default) solid transparent;
+	}
+
+	.btn-primary:hover {
+		background-color: var(--color-primary-hover);
+	}
+
+	.btn-secondary {
+		background-color: var(--color-surface-raised);
+		color: var(--color-text);
+		border: var(--border-default) solid var(--color-border-strong);
+	}
+
+	.btn-secondary:hover {
+		background-color: var(--color-surface);
+		border-color: var(--color-primary);
+	}
+
+	/* Desktop: keep CV subtle alongside primary + secondary CTA */
+	.hero-action-cv {
+		background-color: transparent;
+		border-color: transparent;
+		color: var(--color-primary);
+		padding: 0 var(--space-16);
+	}
+
+	.hero-action-cv:hover {
+		background-color: var(--color-primary-subtle);
+		border-color: transparent;
+		color: var(--color-on-primary-subtle);
+	}
+
+	.hero-social {
+		grid-area: social;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.social-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--touch-target);
+		height: var(--touch-target);
+		border-radius: var(--radius-m);
+		color: var(--color-text-muted);
+		text-decoration: none;
+		transition:
+			color var(--duration-toggle) var(--ease-out),
+			background-color var(--duration-toggle) var(--ease-out);
+	}
+
+	.social-link:hover {
+		background-color: var(--color-surface);
+	}
+
+	.social-github:hover {
+		color: var(--social-github);
+	}
+
+	.social-linkedin:hover {
+		color: var(--social-linkedin);
+	}
+
+	.social-gmail:hover {
+		color: var(--social-gmail);
+	}
+
+	/* Tablet adjustment */
+	@media (max-width: 1100px) {
+		.hero {
+			padding: 136px var(--space-48) var(--space-80);
+			column-gap: var(--space-40);
+		}
+	}
+
+	/* Mobile Hero v2 (DESIGN.md §6) */
+	@media (max-width: 820px) {
+		.hero {
+			grid-template-columns: 116px minmax(0, 1fr);
+			grid-template-areas:
+				'portrait name'
+				'portrait role'
+				'portrait social'
+				'headline headline'
+				'desc     desc'
+				'actions  actions';
+			column-gap: var(--space-16);
+			row-gap: 0;
+			padding: 112px 20px var(--space-48);
+		}
+
+		.hero-portrait-wrap {
+			align-self: center;
+			justify-content: flex-start;
+		}
+
+		.portrait-btn {
+			width: 116px;
+			height: 116px;
+			border-radius: var(--radius-full);
+		}
+
+		.hero-kicker {
+			display: none;
+		}
+
+		.hero-name {
+			font-size: 1.5rem; /* 24px — DESIGN.md §3 Hero Mobile v2 */
+			line-height: 1.75rem; /* 28px */
+			margin-bottom: 4px;
+			align-self: end;
+		}
+
+		.hero-role {
+			display: block;
+			margin-bottom: var(--space-8);
+		}
+
+		.hero-social {
+			align-self: start;
+			margin-left: -10px;
+			gap: 12px;
+		}
+
+		.hero-headline {
+			font-size: var(--text-h1-size);
+			line-height: var(--text-h1-lh);
+			margin-top: var(--space-24);
+			margin-bottom: 0;
+			max-width: none;
+		}
+
+		.hero-description {
+			font-size: var(--text-body-sm-size);
+			line-height: var(--text-body-sm-lh);
+			margin-top: var(--space-24);
+			margin-bottom: 0;
+		}
+
+		.hero-actions {
+			margin-top: var(--space-24);
+			margin-bottom: 0;
+			gap: 12px;
+		}
+
+		/* Mobile v2: View Projects + View CV only */
+		.hero-action-contact {
+			display: none;
+		}
+
+		.hero-action-cv {
+			background-color: var(--color-surface-raised);
+			color: var(--color-text);
+			border: var(--border-default) solid var(--color-border-strong);
+			padding: 0 var(--space-24);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.portrait-img,
+		.btn,
+		.social-link {
+			transition: none;
+		}
+	}
+</style>

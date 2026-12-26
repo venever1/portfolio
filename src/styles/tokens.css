@@ -1,0 +1,187 @@
+/*
+ * Design tokens derived strictly from DESIGN.md (VenDev Portfolio).
+ * Semantic theme tokens support Light (:root / [data-theme="light"])
+ * and Dark ([data-theme="dark"]).
+ */
+
+:root,
+[data-theme="light"] {
+	color-scheme: light;
+
+	/* Semantic Theme Tokens — Light */
+	--color-bg: #ffffff;
+	--color-surface: #f4f5f7;
+	--color-surface-raised: #ffffff;
+	--color-text: #25292f;
+	--color-text-muted: #626a74;
+	--color-border: #d0d5db;
+	--color-border-strong: #8a939c;
+
+	--color-primary: #0f6e6a;
+	--color-primary-hover: #165e5b;
+	--color-on-primary: #ffffff;
+	--color-primary-subtle: #edf8f7;
+	--color-on-primary-subtle: #165e5b;
+
+	--color-accent: #a84c1c;
+	--color-accent-hover: #843911;
+	--color-on-accent: #ffffff;
+	--color-accent-subtle: #fff2ed;
+	--color-on-accent-subtle: #652807;
+
+	--color-focus: #40938e;
+	--color-success: #1f7a4d;
+	--color-warning: #a15c12;
+	--color-danger: #b42318;
+	--color-info: #1d5f8a;
+
+	--color-glass: rgba(255, 255, 255, 0.88);
+	--color-glass-fallback: #ffffff;
+
+	/* Brand Logo Colors — Hover (Light) */
+	--brand-html: #e34f26;
+	--brand-css: #1572b6;
+	--brand-js: #d4b400;
+	--brand-python: #3776ab;
+	--brand-go: #00add8;
+	--brand-nextjs: #111111;
+	--brand-supabase: #3fcf8e;
+	--brand-tinyml: #0f6e6a;
+
+	/* Hero Social Icon Colors — Hover (Light) */
+	--social-github: #181717;
+	--social-linkedin: #0a66c2;
+	--social-gmail: #ea4335;
+
+	/* Marquee Fade Color */
+	--marquee-fade-color: #ffffff;
+}
+
+[data-theme="dark"] {
+	color-scheme: dark;
+
+	/* Semantic Theme Tokens — Dark */
+	--color-bg: #0e1211;
+	--color-surface: #161b1a;
+	--color-surface-raised: #1f2524;
+	--color-text: #e7eeea;
+	--color-text-muted: #a8b4ae;
+	--color-border: #2a3331;
+	--color-border-strong: #647470;
+
+	--color-primary: #4fb8b0;
+	--color-primary-hover: #8dc7c3;
+	--color-on-primary: #0e1211;
+	--color-primary-subtle: #00302e;
+	--color-on-primary-subtle: #e7eeea;
+
+	--color-accent: #e89a71;
+	--color-accent-hover: #f1a684;
+	--color-on-accent: #0e1211;
+	--color-accent-subtle: #471800;
+	--color-on-accent-subtle: #e7eeea;
+
+	--color-focus: #4fb8b0;
+	--color-success: #5cc08b;
+	--color-warning: #f0b06e;
+	--color-danger: #f87a6e;
+	--color-info: #7ab0f0;
+
+	--color-glass: rgba(22, 27, 26, 0.88);
+	--color-glass-fallback: #161b1a;
+
+	/* Brand Logo Colors — Hover (Dark) */
+	--brand-html: #e34f26;
+	--brand-css: #3b93d6;
+	--brand-js: #f7df1e;
+	--brand-python: #4b8bbe;
+	--brand-go: #00add8;
+	--brand-nextjs: #ffffff;
+	--brand-supabase: #3fcf8e;
+	--brand-tinyml: #4fb8b0;
+
+	/* Hero Social Icon Colors — Hover (Dark) */
+	--social-github: #ffffff;
+	--social-linkedin: #0a66c2;
+	--social-gmail: #ea4335;
+
+	/* Marquee Fade Color */
+	--marquee-fade-color: #161b1a;
+}
+
+:root {
+	/* Typography Families */
+	--font-heading: "League Spartan", sans-serif;
+	--font-body: "IBM Plex Sans", sans-serif;
+	--font-mono: "IBM Plex Mono", monospace;
+
+	/* Typography Scale (DESIGN.md §3 — includes updated 14px Body small & 12px Caption) */
+	--text-display-size: 3.0625rem; /* 49px */
+	--text-display-lh: 3.5rem; /* 56px */
+	--text-h1-size: 2.4375rem; /* 39px */
+	--text-h1-lh: 2.875rem; /* 46px */
+	--text-h2-size: 1.9375rem; /* 31px */
+	--text-h2-lh: 2.375rem; /* 38px */
+	--text-h3-size: 1.5625rem; /* 25px */
+	--text-h3-lh: 1.875rem; /* 30px */
+	--text-body-lg-size: 1.25rem; /* 20px */
+	--text-body-lg-lh: 1.875rem; /* 30px */
+	--text-body-size: 1rem; /* 16px */
+	--text-body-lh: 1.5rem; /* 24px */
+	--text-body-sm-size: 0.875rem; /* 14px */
+	--text-body-sm-lh: 1.25rem; /* 20px */
+	--text-caption-size: 0.75rem; /* 12px */
+	--text-caption-lh: 1rem; /* 16px */
+	--text-label-size: 0.8125rem; /* 13px */
+	--text-label-lh: 1.25rem; /* 20px */
+	--text-code-size: 0.8125rem; /* 13px */
+	--text-code-lh: 1.25rem; /* 20px */
+
+	/* Font Weights */
+	--weight-regular: 400;
+	--weight-semibold: 600;
+	--weight-bold: 700;
+
+	/* Spacing (Collection: Sizes) */
+	--space-8: 0.5rem; /* 8px */
+	--space-16: 1rem; /* 16px */
+	--space-24: 1.5rem; /* 24px */
+	--space-32: 2rem; /* 32px */
+	--space-40: 2.5rem; /* 40px */
+	--space-48: 3rem; /* 48px */
+	--space-64: 4rem; /* 64px */
+	--space-80: 5rem; /* 80px */
+	--space-96: 6rem; /* 96px */
+	--space-128: 8rem; /* 128px */
+
+	/* Radius */
+	--radius-s: 4px;
+	--radius-m: 8px;
+	--radius-l: 12px;
+	--radius-full: 9999px;
+
+	/* Border */
+	--border-default: 1px;
+	--border-focus: 2px;
+
+	/* Shadows */
+	--shadow-s: 0 1px 2px 0 rgba(14, 23, 42, 0.0588);
+	--shadow-m: 0 4px 10px -2px rgba(14, 23, 42, 0.0784);
+	--shadow-l: 0 12px 28px -6px rgba(14, 23, 42, 0.1098);
+
+	/* Blur & Fade */
+	--blur-glass: 16px;
+	--blur-none: 0px;
+	--marquee-fade: 32px;
+
+	/* Motion */
+	--duration-toggle: 200ms;
+	--duration-reveal: 600ms;
+	--duration-portrait: 250ms;
+	--duration-marquee: 30s;
+	--ease-out: ease-out;
+	--ease-in-out: ease-in-out;
+
+	/* Minimum Touch Target */
+	--touch-target: 44px;
+}

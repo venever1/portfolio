@@ -1,0 +1,473 @@
+---
+const navItems = [
+	{ label: 'About', href: '#about', id: 'about' },
+	{ label: 'Skills', href: '#skills', id: 'skills' },
+	{ label: 'Projects', href: '#projects', id: 'projects' },
+	{ label: 'Experience', href: '#experience', id: 'experience' },
+	{ label: 'Contact', href: '#contact', id: 'contact' },
+];
+---
+
+<header class="navbar-wrapper">
+	<nav class="navbar" aria-label="Primary navigation">
+		<a href="#top" class="navbar-logo" aria-label="VenDev home">
+			VenDev
+		</a>
+
+		<ul class="navbar-menu">
+			{
+				navItems.map((item) => (
+					<li>
+						<a href={item.href} class="nav-link" data-nav-link={item.id}>
+							{item.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+
+		<div class="navbar-actions">
+			<!-- Placeholder slot for Theme Toggle (implemented in Task 3) -->
+			<div class="theme-toggle-slot" data-theme-toggle-slot>
+				<slot name="theme-toggle">
+					<span class="theme-toggle-placeholder" aria-hidden="true"></span>
+				</slot>
+			</div>
+
+			<button
+				type="button"
+				class="menu-toggle"
+				aria-label="Open menu"
+				aria-expanded="false"
+				aria-controls="mobile-menu"
+				data-menu-open
+			>
+				<svg
+					class="icon-menu"
+					width="22"
+					height="22"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<line x1="4" y1="6" x2="20" y2="6" />
+					<line x1="4" y1="12" x2="20" y2="12" />
+					<line x1="4" y1="18" x2="20" y2="18" />
+				</svg>
+			</button>
+		</div>
+	</nav>
+</header>
+
+<!-- Mobile Menu Overlay (Solid background, never transparent glass — DESIGN.md §8 & §10) -->
+<div
+	id="mobile-menu"
+	class="mobile-menu"
+	role="dialog"
+	aria-modal="true"
+	aria-label="Mobile navigation"
+	hidden
+>
+	<div class="mobile-menu-header">
+		<a href="#top" class="navbar-logo" data-mobile-link>
+			VenDev
+		</a>
+		<button
+			type="button"
+			class="menu-close"
+			aria-label="Close menu"
+			data-menu-close
+		>
+			<svg
+				width="22"
+				height="22"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.5"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<line x1="18" y1="6" x2="6" y2="18" />
+				<line x1="6" y1="6" x2="18" y2="18" />
+			</svg>
+		</button>
+	</div>
+
+	<ul class="mobile-menu-list">
+		{
+			navItems.map((item) => (
+				<li>
+					<a
+						href={item.href}
+						class="mobile-nav-link"
+						data-nav-link={item.id}
+						data-mobile-link
+					>
+						{item.label}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</div>
+
+<script>
+	const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+	const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+	const mobileMenu = document.getElementById('mobile-menu');
+	const mobileLinks = document.querySelectorAll<HTMLAnchorElement>('[data-mobile-link]');
+	const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
+
+	function isMenuOpen(): boolean {
+		return mobileMenu !== null && !mobileMenu.hasAttribute('hidden');
+	}
+
+	function openMenu() {
+		if (!mobileMenu || !openBtn) return;
+		mobileMenu.removeAttribute('hidden');
+		openBtn.setAttribute('aria-expanded', 'true');
+		document.body.style.overflow = 'hidden';
+		closeBtn?.focus();
+	}
+
+	function closeMenu(returnFocus = true) {
+		if (!mobileMenu || !openBtn || !isMenuOpen()) return;
+		mobileMenu.setAttribute('hidden', '');
+		openBtn.setAttribute('aria-expanded', 'false');
+		document.body.style.overflow = '';
+		if (returnFocus) {
+			openBtn.focus();
+		}
+	}
+
+	openBtn?.addEventListener('click', () => {
+		if (isMenuOpen()) {
+			closeMenu(true);
+		} else {
+			openMenu();
+		}
+	});
+
+	closeBtn?.addEventListener('click', () => closeMenu(true));
+
+	mobileLinks.forEach((link) => {
+		link.addEventListener('click', () => closeMenu(false));
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && isMenuOpen()) {
+			event.preventDefault();
+			closeMenu(true);
+		}
+	});
+
+	// Close mobile menu if viewport crosses desktop breakpoint
+	const desktopMq = window.matchMedia('(min-width: 821px)');
+	desktopMq.addEventListener('change', (event) => {
+		if (event.matches && isMenuOpen()) {
+			closeMenu(false);
+		}
+	});
+
+	// Active section indicator via IntersectionObserver
+	function setActiveSection(sectionId: string | null) {
+		navLinks.forEach((link) => {
+			const isActive = sectionId !== null && link.dataset.navLink === sectionId;
+			link.classList.toggle('is-active', isActive);
+			if (isActive) {
+				link.setAttribute('aria-current', 'location');
+			} else {
+				link.removeAttribute('aria-current');
+			}
+		});
+	}
+
+	const sectionIds = ['about', 'skills', 'projects', 'experience', 'contact'];
+	const sections = sectionIds
+		.map((id) => document.getElementById(id))
+		.filter((el): el is HTMLElement => el !== null);
+
+	if (sections.length > 0 && 'IntersectionObserver' in window) {
+		const visibilityMap = new Map<string, number>();
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						visibilityMap.set(entry.target.id, entry.intersectionRatio);
+					} else {
+						visibilityMap.delete(entry.target.id);
+					}
+				});
+
+				if (visibilityMap.size === 0) {
+					if (window.scrollY < 200) {
+						setActiveSection(null);
+					}
+					return;
+				}
+
+				let bestId: string | null = null;
+				let bestRatio = -1;
+				visibilityMap.forEach((ratio, id) => {
+					if (ratio > bestRatio) {
+						bestRatio = ratio;
+						bestId = id;
+					}
+				});
+
+				setActiveSection(bestId);
+			},
+			{
+				rootMargin: '-20% 0px -45% 0px',
+				threshold: [0, 0.25, 0.5, 0.75, 1],
+			}
+		);
+
+		sections.forEach((section) => observer.observe(section));
+	}
+
+	// Highlight immediately on nav click
+	navLinks.forEach((link) => {
+		link.addEventListener('click', () => {
+			const targetId = link.dataset.navLink ?? null;
+			if (targetId) {
+				setActiveSection(targetId);
+			}
+		});
+	});
+</script>
+
+<style>
+	.navbar-wrapper {
+		position: fixed;
+		top: var(--space-24);
+		left: 0;
+		right: 0;
+		z-index: 900;
+		display: flex;
+		justify-content: center;
+		padding: 0 var(--space-16);
+		pointer-events: none;
+	}
+
+	.navbar {
+		pointer-events: auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-32);
+		height: var(--space-64);
+		padding: var(--space-8) var(--space-16);
+		border-radius: var(--radius-full);
+		background-color: var(--color-glass);
+		backdrop-filter: blur(var(--blur-glass));
+		-webkit-backdrop-filter: blur(var(--blur-glass));
+		border: var(--border-default) solid var(--color-border);
+		box-shadow: var(--shadow-m);
+	}
+
+	/* Fallback without backdrop-filter support (DESIGN.md §8) */
+	@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+		.navbar {
+			background-color: var(--color-glass-fallback);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+	}
+
+	.navbar-logo {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: var(--touch-target);
+		min-height: var(--touch-target);
+		padding: 0 var(--space-8);
+		border-radius: var(--radius-m);
+		font-family: var(--font-heading);
+		font-size: var(--text-body-lg-size);
+		line-height: 1;
+		font-weight: var(--weight-bold);
+		color: var(--color-text);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.navbar-menu {
+		display: flex;
+		align-items: center;
+		gap: var(--space-8);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.nav-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: var(--space-40);
+		padding: 0 var(--space-16);
+		border-radius: var(--radius-m);
+		font-family: var(--font-body);
+		font-size: var(--text-body-sm-size);
+		line-height: var(--text-body-sm-lh);
+		font-weight: var(--weight-regular);
+		color: var(--color-text-muted);
+		text-decoration: none;
+		white-space: nowrap;
+		transition:
+			background-color var(--duration-toggle) var(--ease-out),
+			color var(--duration-toggle) var(--ease-out);
+	}
+
+	.nav-link:hover {
+		color: var(--color-text);
+		background-color: var(--color-surface);
+	}
+
+	.nav-link.is-active {
+		background-color: var(--color-primary-subtle);
+		color: var(--color-on-primary-subtle);
+		font-weight: var(--weight-semibold);
+	}
+
+	.navbar-actions {
+		display: flex;
+		align-items: center;
+		gap: var(--space-8);
+	}
+
+	/* Touch wrapper 56×44 for Theme toggle (DESIGN.md §5) */
+	.theme-toggle-slot {
+		width: 56px;
+		height: var(--touch-target);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.theme-toggle-placeholder {
+		width: 56px;
+		height: var(--space-32);
+		border-radius: var(--radius-full);
+		background-color: var(--color-surface);
+		border: var(--border-default) solid var(--color-border);
+	}
+
+	.menu-toggle,
+	.menu-close {
+		display: none;
+		align-items: center;
+		justify-content: center;
+		width: var(--touch-target);
+		height: var(--touch-target);
+		padding: 0;
+		border-radius: var(--radius-m);
+		background-color: transparent;
+		border: var(--border-default) solid transparent;
+		color: var(--color-text);
+		cursor: pointer;
+	}
+
+	.menu-toggle:hover,
+	.menu-close:hover {
+		background-color: var(--color-surface);
+	}
+
+	.menu-close {
+		display: inline-flex;
+	}
+
+	/* Mobile Menu Open (DESIGN.md §5, §8, §10): always solid opaque background */
+	.mobile-menu {
+		position: fixed;
+		inset: var(--space-24) var(--space-16) auto var(--space-16);
+		z-index: 950;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-16);
+		padding: var(--space-8) var(--space-12) var(--space-24);
+		border-radius: var(--radius-l);
+		background-color: var(--color-glass-fallback);
+		border: var(--border-default) solid var(--color-border);
+		box-shadow: var(--shadow-l);
+	}
+
+	.mobile-menu[hidden] {
+		display: none;
+	}
+
+	.mobile-menu-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		min-height: 48px;
+	}
+
+	.mobile-menu-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-8);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.mobile-nav-link {
+		display: flex;
+		align-items: center;
+		min-height: var(--touch-target);
+		padding: var(--space-8) var(--space-16);
+		border-radius: var(--radius-m);
+		font-family: var(--font-body);
+		font-size: var(--text-body-size);
+		line-height: var(--text-body-lh);
+		font-weight: var(--weight-regular);
+		color: var(--color-text);
+		text-decoration: none;
+		transition:
+			background-color var(--duration-toggle) var(--ease-out),
+			color var(--duration-toggle) var(--ease-out);
+	}
+
+	.mobile-nav-link:hover {
+		background-color: var(--color-surface);
+	}
+
+	.mobile-nav-link.is-active {
+		background-color: var(--color-primary-subtle);
+		color: var(--color-on-primary-subtle);
+		font-weight: var(--weight-semibold);
+	}
+
+	@media (max-width: 820px) {
+		.navbar {
+			width: 100%;
+			max-width: 358px;
+			padding: var(--space-8) 12px;
+			gap: var(--space-16);
+		}
+
+		.navbar-menu {
+			display: none;
+		}
+
+		.menu-toggle {
+			display: inline-flex;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.nav-link,
+		.mobile-nav-link {
+			transition: none;
+		}
+	}
+</style>

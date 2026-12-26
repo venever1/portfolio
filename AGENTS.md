@@ -1,22 +1,18 @@
-## Development
+# AGENTS.md
 
-When starting the dev server, use background mode:
+## Proyek
+Portofolio VenDev (AI & Software). Stack: Astro + CSS variables. Deploy: Vercel.
 
-```
-astro dev --background
-```
+## Acuan
+- `DESIGN.md` untuk semua keputusan visual dan motion.
+- `CONTENT.md` untuk semua teks dan link.
+- `TASKS.md` untuk urutan kerja.
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
-
-## Documentation
-
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+## Aturan
+- Kerjakan satu task, lalu berhenti dan tunggu review.
+- Jangan mengarang data. Yang kosong tetap [PLACEHOLDER].
+- Jangan menambah library tanpa izin.
+- Jangan mengubah DESIGN.md tanpa persetujuan.
+- Cek desktop 1440 dan mobile 390, light dan dark.
+- Pakai Context7 untuk dokumentasi library.
+- Jangan commit API key atau file .env.

@@ -152,7 +152,7 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
 
 ### Desktop (`1440 px`, Light & Dark)
 1. **Navbar floating:** `absolute`, `x: 386, y: 24`, tinggi `64 px`, logo `VenDev`, menu `About / Skills / Projects / Experience / Contact`, toggle kapsul (matahari Light / bulan Dark).
-2. **Hero (`01 · Hero`):** Horizontal (`gap 64`, padding `[144,120,96,120]`). Kiri: kicker, nama (`Display`), headline (`Heading 2`), intro, 2 tombol (`View Projects`, `Contact Me`), baris ikon sosial `GitHub`, `LinkedIn`, `Gmail` (`44×44`, `gap 12`). Kanan: `Portrait` (`320×400`).
+2. **Hero (`01 · Hero`):** Horizontal (`gap 64`, padding `[144,120,96,120]`). Kiri: kicker, nama (`Display`), headline (`Heading 2`), intro, 2 tombol (`View Resume` → PDF CV di tab baru, `Contact Me` → `#contact`), baris ikon sosial `GitHub`, `LinkedIn`, `Gmail` (`44×44`, `gap 12`). Kanan: `Portrait` (`320×400`).
 3. **About (`02 · About`):** Borderless dengan garis tipis atas & bawah (`strokeSides [1,0,1,0]`, padding `[80,120,80,120]`, `gap 36`). Header row (`About` kiri, `View Experience →` kanan) → 1 paragraf bio (`width 820`) → baris **4 metrik** (`gap 24`, tanpa border/card).
 4. **Skills (`03 · Skills`):** Vertikal (`padding [88,120,88,120]`), header + `Marquee` `840×64` di tengah.
 5. **Projects (`04 · Projects`):** Vertikal (`padding [88,120,88,120]`) + **`Projects track (Horizontal Scroll)`** (`overflow: horizontal`, `wrap: false`, `gap 24`, kartu lebar tetap `384 px`). Isi: `ObserverStack` (`Go`), `Data Analyzer CLI` (`Python`), `[PLACEHOLDER: AI Project]` (`AI` + `TinyML`).
@@ -165,7 +165,7 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
    - **Baris profil (1 baris, `gap 16`):** Kiri: foto bulat `116×116` (`tap` untuk ganti foto). Kanan: nama (`League Spartan Bold 24/28`, boleh 2 baris), role **`"Mechatronics & AI Student"`** *(diperbarui dari `"Mahasiswa Mechatronics & Artificial Intelligence"` di mockup)*, ikon `GitHub`, `LinkedIn`, `Gmail` (`44×44`, `gap 12`).
    - **Headline besar (`Heading 1`):** `"Turning ideas into "` + **`"intelligent"`** (`Accent`) + `" software."`
    - **Deskripsi (maks 4 baris):** `Python`, `Go`, `Next.js`, `Supabase`, dan `TinyML` ditebalkan (`SemiBold`).
-   - **Tombol utama:** `View Projects` & `View CV` (link CV `[PLACEHOLDER]`).
+   - **Tombol utama:** `View Resume` (primary, PDF CV `public/CV - Roven Angger Djuha Al Haq.pdf` di tab baru) & `Contact Me` (secondary, `#contact`) — kedua tombol tampil, boleh wrap.
    - Tanpa kotak statistik dan tanpa tombol melayang.
 3. **About (`02 · About`):** Padding `[56,16,56,16]`, garis atas & bawah, header row, paragraf bio, **grid metrik 2×2** (`gap 16`).
 4. **Skills (`03 · Skills`):** Padding `[56,16,56,16]`, marquee auto-scroll loop `30s` (bukan scroll manual), `overflow: hidden`.
@@ -230,7 +230,7 @@ Berikut seluruh bagian yang masih berisi `[PLACEHOLDER]` di `01 · Mockup` dan p
   - `[PLACEHOLDER: Full Name]`
   - `[PLACEHOLDER: brief 1–2 sentence summary of your project focus.]` / `[PLACEHOLDER]` (deskripsi Hero)
   - `[PLACEHOLDER: Profile photo]` (Foto A & Foto B)
-  - **CV Link:** `[PLACEHOLDER: CV URL]` (tombol `View CV` di Hero)
+   - **CV Link:** `public/CV - Roven Angger Djuha Al Haq.pdf` (tombol `View Resume` di Hero)
 - **Tautan Sosial:**
   - GitHub: **`https://github.com/venever1`** *(sudah terisi di Hero)* — di section Contact masih `GitHub: [PLACEHOLDER]`
   - LinkedIn: `[PLACEHOLDER]`

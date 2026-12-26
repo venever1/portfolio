@@ -131,6 +131,26 @@ html.is-theme-transitioning::view-transition-new(root) {
 	mix-blend-mode: normal;
 }
 
+html.is-theme-transitioning::view-transition-group(root),
+html.is-theme-transitioning::view-transition-image-pair(root) {
+	animation: none;
+}
+
+/* Freeze per-element colour transitions during the snapshot so the new
+   view is captured in its final theme and the circle reveal stays smooth. */
+html.is-theme-transitioning *,
+html.is-theme-transitioning *::before,
+html.is-theme-transitioning *::after {
+	transition: none !important;
+}
+
+/* backdrop-filter inside the root snapshot renders patchily on mobile. */
+html.is-theme-transitioning .navbar {
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	background-color: var(--color-glass-fallback);
+}
+
 html.is-theme-transitioning::view-transition-old(root) {
 	z-index: 1;
 }

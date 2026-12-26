@@ -4,8 +4,8 @@ Selesai = sesuai DESIGN.md di desktop dan mobile, light dan dark.
 - [x] 1. Setup Astro, font, token warna/spacing, skip link
 - [x] 2. Navbar floating + menu mobile (Escape menutup)
 - [x] 3. Toggle tema + reveal View Transitions + fallback
-- [ ] 4. Hero desktop dan mobile + ganti foto + ikon sosial
-- [ ] 5. About + 4 metrik
+- [x] 4. Hero desktop dan mobile + ganti foto + ikon sosial
+- [x] 5. About + 4 metrik
 - [ ] 6. Marquee logo (pause hover/tap, reduced-motion)
 - [ ] 7. Projects (geser horizontal, bisa lewat keyboard)
 - [ ] 8. Experience + Certifications

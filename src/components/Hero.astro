@@ -48,7 +48,7 @@ const socials = [
 				decoding="async"
 			/>
 			<img
-				src="/images/Photo-Hero/Photo-B.webp"
+				src="/images/Photo-Hero/Photo-B.webp?v=2"
 				alt=""
 				width="320"
 				height="400"
@@ -75,16 +75,15 @@ const socials = [
 	</p>
 
 	<div class="hero-actions">
-		<a href="#projects" class="btn btn-primary">View Projects</a>
-		<a href="#contact" class="btn btn-secondary hero-action-contact">Contact Me</a>
 		<a
 			href={cvHref}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="btn btn-secondary hero-action-cv"
+			class="btn btn-primary"
 		>
-			View CV
+			View Resume
 		</a>
+		<a href="#contact" class="btn btn-secondary">Contact Me</a>
 	</div>
 
 	<div class="hero-social" aria-label="Social links">
@@ -310,20 +309,6 @@ const socials = [
 		border-color: var(--color-primary);
 	}
 
-	/* Desktop: keep CV subtle alongside primary + secondary CTA */
-	.hero-action-cv {
-		background-color: transparent;
-		border-color: transparent;
-		color: var(--color-primary);
-		padding: 0 var(--space-16);
-	}
-
-	.hero-action-cv:hover {
-		background-color: var(--color-primary-subtle);
-		border-color: transparent;
-		color: var(--color-on-primary-subtle);
-	}
-
 	.hero-social {
 		grid-area: social;
 		display: flex;
@@ -437,18 +422,6 @@ const socials = [
 			margin-top: var(--space-24);
 			margin-bottom: 0;
 			gap: 12px;
-		}
-
-		/* Mobile v2: View Projects + View CV only */
-		.hero-action-contact {
-			display: none;
-		}
-
-		.hero-action-cv {
-			background-color: var(--color-surface-raised);
-			color: var(--color-text);
-			border: var(--border-default) solid var(--color-border-strong);
-			padding: 0 var(--space-24);
 		}
 	}
 

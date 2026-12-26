@@ -1,9 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
 
 const tempSections = [
-	{ id: 'about', title: 'About', note: 'Temporary empty section for navbar active indicator test.' },
 	{ id: 'skills', title: 'Skills', note: 'Temporary empty section for navbar active indicator test.' },
 	{ id: 'projects', title: 'Projects', note: 'Temporary empty section for navbar active indicator test.' },
 	{ id: 'experience', title: 'Experience', note: 'Temporary empty section for navbar active indicator test.' },
@@ -13,6 +13,7 @@ const tempSections = [
 
 <Layout>
 	<Hero />
+	<About />
 
 	{
 		tempSections.map((section) => (

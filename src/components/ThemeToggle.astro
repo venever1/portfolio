@@ -86,7 +86,9 @@
 		const next: Theme = getCurrentTheme() === 'dark' ? 'light' : 'dark';
 
 		const canTransition =
-			typeof document.startViewTransition === 'function' && !reducedMotionMq.matches;
+			typeof document.startViewTransition === 'function' &&
+			!reducedMotionMq.matches &&
+			!root.classList.contains('is-theme-transitioning');
 
 		if (!canTransition) {
 			applyTheme(next);

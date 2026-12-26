@@ -7,7 +7,8 @@ Isi semua [PLACEHOLDER]. UI wajib bahasa Inggris.
 - Headline: Turning ideas into intelligent software.
 - Description (max 4 lines): Mechatronics & AI student at Universitas Pendidikan Indonesia specializing in Full-Stack Web Development, Machine Learning, and IoT. From building custom web platforms like the Auto 2000 Cikampek portal to developing award-winning AgroIoT solutions, I turn complex ideas into practical, user-focused technology
 - Photo A / Photo B (same framing): C:\PROJECTVibeCoding\portfolio\public\images\Photo-Hero
-- CV URL: C:\PROJECTVibeCoding\portfolio\public\CV - Roven Angger Djuha Al Haq.pdf
+- CV URL: `public/CV - Roven Angger Djuha Al Haq.pdf` (tombol `View Resume`, buka di tab baru)
+- Buttons: primary `View Resume` (CV PDF, tab baru, `rel="noopener noreferrer"`), secondary `Contact Me` (`#contact`)
 
 ## Links
 - GitHub: https://github.com/venever1
@@ -20,7 +21,7 @@ Isi semua [PLACEHOLDER]. UI wajib bahasa Inggris.
 - GPA: 3.60/4.00
 - Projects count: 5+
 - Certifications count: 7+
-- Languages: Bahasa Indonesia (Native) English (EFSET B1)
+- Languages: 2 Langs — Indonesian & English
 
 ## Projects
 For each: summary, your role, stack, demo URL, repo URL.

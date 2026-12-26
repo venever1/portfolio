@@ -4,26 +4,20 @@ import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Skills from '../components/Skills.astro';
 import Projects from '../components/Projects.astro';
+import Experience from '../components/Experience.astro';
 
-const tempSections = [
-	{ id: 'experience', title: 'Experience', note: 'Temporary empty section for navbar active indicator test.' },
-	{ id: 'contact', title: 'Contact', note: 'Temporary empty section for navbar active indicator test.' },
-];
 ---
 <Layout>
 	<Hero />
 	<About />
 	<Skills />
 	<Projects />
+	<Experience />
 
-	{
-		tempSections.map((section) => (
-			<section id={section.id} class="temp-section section-container" aria-labelledby={`heading-${section.id}`}>
-				<h2 id={`heading-${section.id}`} class="type-h2">{section.title}</h2>
-				<p class="temp-note">{section.note}</p>
-			</section>
-		))
-	}
+	<section id="contact" class="temp-section section-container" aria-labelledby="heading-contact">
+		<h2 id="heading-contact" class="type-h2">Contact</h2>
+		<p class="temp-note">Temporary empty section for navbar active indicator test.</p>
+	</section>
 </Layout>
 
 <style>

@@ -18,7 +18,7 @@ Isi semua [PLACEHOLDER]. UI wajib bahasa Inggris.
 
 ## About
 - Bio (2-3 sentences): I’m Roven Angger Djuha Al Haq, a Mechatronics and Artificial Intelligence student at Universitas Pendidikan Indonesia specializing in full-stack web development, machine learning, and IoT. From building custom web platforms like the Auto 2000 Cikampek portal to developing award-winning AgroIoT solutions, I focus on turning complex ideas into practical, user-focused technology. Beyond coding, I lead the Interest and Talent Development division at Himatronika - AI to support fellow students’ growth and collaboration.
-- GPA: 3.60/4.00
+- GPA: 3.60/4.00 (label: "GPA")
 - Projects count: 5+
 - Certifications count: 7+
 - Languages: 2 Langs — Indonesian & English

@@ -1,0 +1,245 @@
+---
+const experiences = [
+	{
+		role: 'Head of Interest and Talent Development',
+		organization: 'Himatronika - AI (Mechatronics and Artificial Intelligence Student Association)',
+		period: 'February 2026 – December 2026',
+		description:
+			'Led the Interest and Talent Development division in planning programs to support students’ skills and interests, while coordinating division members and collaborating with other divisions to organize and evaluate activities.',
+	},
+	{
+		role: 'Fields Operations Committee',
+		organization: 'PLKM (Student Leadership Education and Training) - Indonesia University of Education',
+		period: 'May 2026 - June 2026',
+		description:
+			'Enforced event rules and administered disciplinary measures to maintain order, and coordinated with other committees, including the event division, to ensure smooth on-site event operations throughout the program.',
+	},
+];
+
+const certifications = [
+	{ name: 'Unleashing the Power of AI Agents', issuer: 'IBM SkillsBuild', year: '2026' },
+	{ name: 'Classifying Data Using IBM Granite', issuer: 'IBM SkillsBuild', year: '2026' },
+	{ name: 'Lab: Troubleshoot Your Code Using IBM Bob', issuer: 'IBM SkillsBuild', year: '2026' },
+	{ name: 'Overview of AI', issuer: 'Huawei', year: '2026' },
+	{ name: 'SQL and Relational Database', issuer: 'IBM Skills Network', year: '2025' },
+	{ name: 'Introduction to Large Language Models', issuer: 'IBM SkillsBuild', year: '2026' },
+	{ name: 'Getting Started with Data', issuer: 'IBM SkillsBuild', year: '2026' },
+];
+
+const visibleCount = 4;
+const moreLabel = `View ${certifications.length - visibleCount} More Certifications`;
+---
+
+<section id="experience" class="experience" aria-labelledby="heading-experience">
+	<div class="section-container experience-inner">
+		<div class="experience-cols">
+			<div class="experience-list">
+				<h2 id="heading-experience" class="col-title">Experience</h2>
+				{
+					experiences.map((exp) => (
+						<article class="experience-item">
+							<h3 class="experience-role">{exp.role}</h3>
+							<p class="experience-org">{exp.organization}</p>
+							<p class="experience-period">{exp.period}</p>
+							<p class="experience-desc">{exp.description}</p>
+						</article>
+					))
+				}
+			</div>
+
+			<div class="certifications" aria-labelledby="heading-certifications">
+				<h3 id="heading-certifications" class="col-title">Certifications</h3>
+				<ul class="certifications-list">
+					{
+						certifications.map((cert, index) => (
+							<li class="certification-item" hidden={index >= visibleCount ? true : undefined}>
+								<p class="certification-name">{cert.name}</p>
+								<p class="certification-meta">{cert.issuer} · {cert.year}</p>
+							</li>
+						))
+					}
+				</ul>
+				<button
+					type="button"
+					class="view-more"
+					id="certifications-toggle"
+					aria-expanded="false"
+					aria-controls="certifications-list"
+					data-more-label={moreLabel}
+				>
+					{moreLabel}
+				</button>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const toggle = document.getElementById('certifications-toggle');
+	const items = document.querySelectorAll('.certification-item');
+	if (toggle) {
+		toggle.addEventListener('click', () => {
+			const expanded = toggle.getAttribute('aria-expanded') === 'true';
+			items.forEach((item, index) => {
+				if (index >= 4) item.hidden = expanded;
+			});
+			toggle.setAttribute('aria-expanded', String(!expanded));
+			toggle.textContent = expanded ? toggle.dataset.moreLabel : 'Show Less';
+		});
+	}
+</script>
+
+<style>
+	.experience {
+		border-top: var(--border-default) solid var(--color-border);
+		border-bottom: var(--border-default) solid var(--color-border);
+		scroll-margin-top: 104px;
+	}
+
+	.experience-inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-32);
+	}
+
+	.col-title {
+		font-family: var(--font-heading);
+		font-size: var(--text-h3-size);
+		line-height: var(--text-h3-lh);
+		font-weight: var(--weight-bold);
+		color: var(--color-text);
+		margin: 0;
+	}
+
+
+	.experience-cols {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-48);
+		align-items: start;
+	}
+
+	.experience-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-32);
+	}
+
+	.experience-item {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-8);
+	}
+
+	.experience-role {
+		font-family: var(--font-heading);
+		font-size: var(--text-h3-size);
+		line-height: var(--text-h3-lh);
+		font-weight: var(--weight-bold);
+		color: var(--color-text);
+		margin: 0;
+	}
+
+	.experience-org {
+		font-family: var(--font-body);
+		font-size: var(--text-body-size);
+		line-height: var(--text-body-lh);
+		color: var(--color-primary);
+		font-weight: var(--weight-semibold);
+		margin: 0;
+	}
+
+	.experience-period {
+		font-family: var(--font-body);
+		font-size: var(--text-body-sm-size);
+		line-height: var(--text-body-sm-lh);
+		color: var(--color-text-muted);
+		margin: 0;
+	}
+
+	.experience-desc {
+		font-family: var(--font-body);
+		font-size: var(--text-body-size);
+		line-height: var(--text-body-lh);
+		color: var(--color-text);
+		margin: 0;
+		overflow-wrap: break-word;
+	}
+
+	.certifications {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-24);
+	}
+
+	.certifications-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-16);
+	}
+
+	.certification-item {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+	}
+
+	.certification-item[hidden] {
+		display: none;
+	}
+
+	.certification-name {
+		font-family: var(--font-body);
+		font-size: var(--text-body-size);
+		line-height: var(--text-body-lh);
+		color: var(--color-text);
+		font-weight: var(--weight-semibold);
+		margin: 0;
+	}
+
+	.certification-meta {
+		font-family: var(--font-body);
+		font-size: var(--text-body-sm-size);
+		line-height: var(--text-body-sm-lh);
+		color: var(--color-text-muted);
+		margin: 0;
+	}
+
+	.view-more {
+		min-height: var(--touch-target);
+		padding: var(--space-8) var(--space-24);
+		border: var(--border-default) solid var(--color-border-strong);
+		border-radius: var(--radius-m);
+		background-color: var(--color-surface-raised);
+		color: var(--color-text);
+		font-family: var(--font-body);
+		font-size: var(--text-body-sm-size);
+		line-height: var(--text-body-sm-lh);
+		font-weight: var(--weight-semibold);
+		cursor: pointer;
+		transition: border-color var(--duration-toggle) var(--ease-out),
+			color var(--duration-toggle) var(--ease-out);
+		align-self: start;
+	}
+
+	.view-more:hover {
+		border-color: var(--color-primary);
+		color: var(--color-primary);
+	}
+
+	@media (max-width: 820px) {
+		.experience-cols {
+			grid-template-columns: 1fr;
+			gap: var(--space-40);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.view-more {
+			transition: none;
+		}
+	}
+</style>

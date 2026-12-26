@@ -3,18 +3,18 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Skills from '../components/Skills.astro';
+import Projects from '../components/Projects.astro';
 
 const tempSections = [
-	{ id: 'projects', title: 'Projects', note: 'Temporary empty section for navbar active indicator test.' },
 	{ id: 'experience', title: 'Experience', note: 'Temporary empty section for navbar active indicator test.' },
 	{ id: 'contact', title: 'Contact', note: 'Temporary empty section for navbar active indicator test.' },
 ];
 ---
-
 <Layout>
 	<Hero />
 	<About />
 	<Skills />
+	<Projects />
 
 	{
 		tempSections.map((section) => (
@@ -38,7 +38,7 @@ const tempSections = [
 		max-width: 1200px;
 		min-height: 75vh;
 		margin: 0 auto;
-		padding: var(--space-80) var(--space-24);
+		padding: var(--space-48) var(--space-24);
 		border-top: var(--border-default) solid var(--color-border);
 		scroll-margin-top: 104px;
 		display: flex;
@@ -54,7 +54,7 @@ const tempSections = [
 
 	@media (max-width: 820px) {
 		.temp-section {
-			padding: var(--space-48) var(--space-16);
+			padding: 28px var(--space-16);
 		}
 	}
 </style>

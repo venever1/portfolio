@@ -124,7 +124,7 @@ const setIndexes = [0, 1, 2, 3];
 ---
 
 <section id="skills" class="skills" aria-labelledby="heading-skills">
-	<div class="skills-inner">
+	<div class="skills-inner section-container">
 		<h2 id="heading-skills" class="skills-title">Skills</h2>
 
 		<div class="marquee">
@@ -218,9 +218,6 @@ const setIndexes = [0, 1, 2, 3];
 	}
 
 	.skills-inner {
-		max-width: 1440px;
-		margin: 0 auto;
-		padding: 88px 120px;
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-32);
@@ -261,12 +258,12 @@ const setIndexes = [0, 1, 2, 3];
 
 	.marquee-row::before {
 		left: 0;
-		background: linear-gradient(to right, var(--marquee-fade-color), transparent);
+		background: linear-gradient(to right, var(--color-bg) 0%, transparent 100%);
 	}
 
 	.marquee-row::after {
 		right: 0;
-		background: linear-gradient(to left, var(--marquee-fade-color), transparent);
+		background: linear-gradient(to left, var(--color-bg) 0%, transparent 100%);
 	}
 
 	.marquee-track {
@@ -332,17 +329,7 @@ const setIndexes = [0, 1, 2, 3];
 		color: var(--brand);
 	}
 
-	@media (max-width: 1100px) {
-		.skills-inner {
-			padding: 88px var(--space-48);
-		}
-	}
-
-	@media (max-width: 820px) {
-		.skills-inner {
-			padding: 56px var(--space-16);
-		}
-	}
+	
 
 	@media (prefers-reduced-motion: reduce) {
 		.marquee-row {

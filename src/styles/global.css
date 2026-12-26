@@ -75,6 +75,26 @@ pre {
 	outline-offset: 2px;
 }
 
+/* Shared section container: aligns About, Skills, Projects titles in one vertical line.
+   padding-block 48 desktop / 28 mobile => 96 / 56 gap between adjacent sections. */
+.section-container {
+	max-width: 1440px;
+	margin: 0 auto;
+	padding: var(--space-48) var(--space-120);
+}
+
+@media (max-width: 1100px) {
+	.section-container {
+		padding: var(--space-48) var(--space-48);
+	}
+}
+
+@media (max-width: 820px) {
+	.section-container {
+		padding: 28px var(--space-16);
+	}
+}
+
 /* Skip link (DESIGN.md §9) */
 .skip-link {
 	position: fixed;

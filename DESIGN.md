@@ -17,7 +17,7 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
 - **Audiens:** Dosen, rekan lab, dan perekrut teknik.
 - **Bahasa UI:** **Seluruh teks UI wajib Bahasa Inggris.** Role Hero: **`"Mechatronics & AI Student"`**.
 - **Platform:** Web — Desktop `1440 px` dan Mobile `390 px`, mode **Light** dan **Dark**.
-- **Estetika:** Minimalis, teknis, bersih, tanpa emoji, fokus pada tipografi kuat (`League Spartan` untuk heading), aksen hijau-teal (`Primary`) dan terakota (`Accent`), serta efek **glass** terbatas hanya pada navbar dan kartu proyek.
+- **Estetika:** Minimalis, teknis, bersih, tanpa emoji, fokus pada tipografi kuat (`League Spartan` untuk heading), aksen hijau-teal (`Primary`) dan terakota (`Accent`), serta efek **glass** terbatas hanya pada navbar.
 
 > **Keputusan terbaru yang berlaku (berbeda dari file mockup FigCraft):**
 > - **Poin 4 (Bahasa & Role):** Semua teks UI kini **100% Bahasa Inggris** dengan role **`"Mechatronics & AI Student"`** *(berbeda dari mockup Hero mobile v2 di FigCraft yang masih tertulis `"Mahasiswa Mechatronics & Artificial Intelligence"`).*
@@ -128,7 +128,7 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
 | `Shadow/L` (`S:13`) | `0, 12` | `28 px` | `-6` | `#0E172A` (~`11%` alpha: `a=0.1098`) |
 
 ### 4.4 Blur & Fade
-- `Blur/Glass`: `16 px` (`backgroundBlur`) — **hanya di navbar (`Desktop`, `Mobile`) dan kartu proyek (`Project card`)**.
+- `Blur/Glass`: `16 px` (`backgroundBlur`) — **hanya di navbar (`Desktop`, `Mobile`)**.
 - `Blur/None`: `0 px` — fallback tanpa blur.
 - `Marquee/Fade`: `32 px` — gradient kiri & kanan mengikuti warna background tema (`#FFFFFF` Light / `#161B1A` Dark).
 
@@ -149,18 +149,20 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
 | `Navbar` | `Desktop`, `Mobile`, `Menu open` | Desktop `668×64` (`pad [8,16,8,16]`, `gap 32`, `Menu` `gap 8`); Mobile `358×64` (`pad [8,12,8,12]`, `VenDev` kiri, toggle+hamburger kanan `gap 8`); `Menu open` solid `#FFFFFF` / `#161B1A` |
 | `Marquee` | `Default`, `Hover` | 2 baris berlawanan arah (baris 1 ke kiri: `HTML`, `CSS`, `JavaScript`, `React`, `Vue`, `Python`; baris 2 ke kanan: `Go`, `Next.js`, `Docker`, `GitHub`, `PostgreSQL`, `Supabase`, `TinyML`), ikon `28×28` dalam slot `32×32`, jarak antar-baris `16`, fade `32` di ujung tiap baris, `overflow: hidden`; tiap baris diulang sampai lebar penuh |
 | `Portrait` | `Rest`, `Hover`, `Tap`, `Focus` | Default `224×280`, di Hero desktop `320×400`, di Hero mobile v2 bulat **`116×116`** (`radius 9999`) |
-| `Project card` | `Default`, `Hover`, `Focus`, `Active`, `Disabled`, `Fallback` | Glass `16 px` + `Glass 88%` (`Fallback` solid tanpa blur), thumbnail, judul, deskripsi, badge logo, link `Demo` & `GitHub` |
+| `Project item` | `Default`, `Hover`, `Focus` | Tanpa kotak kartu luar. Gambar 16:10 radius `16` + border `1 px` (screenshot `cover` dari atas, poster `contain` dengan latar `Surface`), judul + link `Live ↗` (hanya jika ada URL), deskripsi ringkas maks 3 baris, deretan logo stack Simple Icons `24 px` (tanpa teks, gap `12`) |
 
 ---
 
 ## 6. Layout Tiap Section (`01 · Mockup`)
+
+> Container bersama `.section-container` (`max-width 1440`, `margin auto`, padding horizontal `120` / `48` / `16`) dipakai About, Skills, Projects. Jarak antar section `96 px` desktop, `56 px` mobile.
 
 ### Desktop (`1440 px`, Light & Dark)
 1. **Navbar floating:** `absolute`, `x: 386, y: 24`, tinggi `64 px`, logo `VenDev`, menu `About / Skills / Projects / Experience / Contact`, toggle kapsul (matahari Light / bulan Dark).
 2. **Hero (`01 · Hero`):** Horizontal (`gap 64`, padding `[144,120,96,120]`). Kiri: kicker, nama (`Display`), headline (`Heading 2`), intro, 2 tombol (`View Resume` → PDF CV di tab baru, `Contact Me` → `#contact`), baris ikon sosial `GitHub`, `LinkedIn`, `Gmail` (`44×44`, `gap 12`). Kanan: `Portrait` (`320×400`).
 3. **About (`02 · About`):** Borderless dengan garis tipis atas & bawah (`strokeSides [1,0,1,0]`, padding `[80,120,80,120]`, `gap 36`). Header row (`About` kiri, `View Experience →` kanan) → 1 paragraf bio (`width 820`) → baris **4 metrik** (`gap 24`, tanpa border/card).
 4. **Skills (`03 · Skills`):** Vertikal (`padding [88,120,88,120]`), header + `Marquee` 2 baris berlawanan arah, lebar penuh area konten.
-5. **Projects (`04 · Projects`):** Vertikal (`padding [88,120,88,120]`) + **`Projects track (Horizontal Scroll)`** (`overflow: horizontal`, `wrap: false`, `gap 24`, kartu lebar tetap `384 px`). Isi: `ObserverStack` (`Go`), `Data Analyzer CLI` (`Python`), `[PLACEHOLDER: AI Project]` (`AI` + `TinyML`).
+5. **Projects (`04 · Projects`):** Grid **2 kolom** desktop (`gap 32`), tanpa geser horizontal. Tiap proyek: gambar 16:10 radius `16` + border `1 px` (screenshot `cover` dari atas, poster `contain` dengan latar `Surface`), judul + `Live ↗` (hanya jika ada URL), deskripsi ringkas maks 3 baris, deretan logo stack `24 px` gap `12` (tanpa teks). Tampil 2 proyek awal + tombol `View 3 More Projects` / `Show Less` (`aria-expanded`). Data final dari `CONTENT.md` (5 proyek).
 6. **Experience (`05 · Experience`):** 2 kolom (`gap 48`): `Experience` dan `Certifications`.
 7. **Contact & Footer (`06 · Contact & Footer`):** Grid 2 kolom (`gap 64`): info kontak kiri + form card (`width 480`, 3 `Input` + `Send Message`) kanan. Form menggunakan **Formspree** (endpoint `[PLACEHOLDER]`) dengan state **`loading`**, **`success`**, dan **`error`**. Divider `1 px` + Footer (`VenDev`, copyright `[PLACEHOLDER]`, nav links).
 
@@ -174,7 +176,7 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
    - Tanpa kotak statistik dan tanpa tombol melayang.
 3. **About (`02 · About`):** Padding `[56,16,56,16]`, garis atas & bawah, header row, paragraf bio, **grid metrik 2×2** (`gap 16`).
 4. **Skills (`03 · Skills`):** Padding `[56,16,56,16]`, `Marquee` 2 baris berlawanan arah, auto-scroll loop `30s` (bukan scroll manual), `overflow: hidden`.
-5. **Projects (`04 · Projects`):** Padding `[56,16,56,16]`, **`Projects track (Horizontal Scroll)`** (`overflow: horizontal`, `wrap: false`, `gap 16`, kartu `300 px`).
+5. **Projects (`04 · Projects`):** Padding `[56,16,56,16]`, grid **1 kolom**, tanpa geser horizontal, gambar 16:10 radius `16` + border `1 px`, deskripsi maks 3 baris, logo stack `24 px`. Tampil 2 proyek awal + tombol `View 3 More Projects` / `Show Less`.
 6. **Experience (`05 · Experience`):** Padding `[56,16,56,16]`, stack vertikal (`Experience` lalu `Certifications`).
 7. **Contact & Footer (`06 · Contact & Footer`):** Padding `[56,16,40,16]`, stack vertikal: info kontak, form card **Formspree** (`fill`, endpoint `[PLACEHOLDER]`, state `loading`, `success`, `error`), divider, footer.
 
@@ -215,13 +217,13 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
 
 ## 10. Daftar Larangan
 
-1. **Jangan** pakai efek glass / `backdrop-filter` di luar navbar dan kartu proyek.
+1. **Jangan** pakai efek glass / `backdrop-filter` di luar navbar.
 2. **Jangan** pakai background transparan untuk menu mobile terbuka (wajib solid `#FFFFFF` / `#161B1A`).
 3. **Jangan** pakai emoji pada UI maupun copy.
 4. **Jangan** pakai kotak placeholder kosong untuk ikon; pakai Lucide outline (`1.5 px`) untuk ikon UI dan SVG resmi Simple Icons untuk logo teknologi/sosial.
 5. **Jangan** pakai teks putih di atas `Primary` / `Accent` pada mode Dark (wajib `#0E1211`).
 6. **Jangan** menambah kotak statistik atau tombol melayang tambahan di Hero mobile.
-7. **Jangan** menumpuk proyek baru ke bawah pada section Projects (wajib geser horizontal).
+7. **Jangan** memakai geser horizontal untuk Projects (wajib grid 2 kolom desktop / 1 kolom mobile) dan **jangan** membungkus tiap proyek dengan kotak kartu tambahan di luar gambar.
 8. **Jangan** mengarang pencapaian, angka, IPK, pengalaman, atau sertifikasi — gunakan `[PLACEHOLDER]`.
 
 ---
@@ -246,10 +248,9 @@ Berikut seluruh bagian yang masih berisi `[PLACEHOLDER]` di `01 · Mockup` dan p
   - Metrik 2: `[PLACEHOLDER]` — `AI & Software Projects`
   - Metrik 3: `[PLACEHOLDER]` — `Certifications`
   - Metrik 4: `[PLACEHOLDER]` — `Languages`
-- **Projects (3 kartu):**
-  - `ObserverStack` (`Go`): deskripsi singkat, fitur utama, tautan demo & repositori
-  - `Data Analyzer CLI` (`Python`): deskripsi singkat, cara penggunaan CLI, tautan demo & repositori
-  - `[PLACEHOLDER: AI Project]` (`AI` + `TinyML`): judul proyek, deskripsi singkat, tautan demo & repositori
+- **Projects (5 proyek, data final di `CONTENT.md`):**
+  - Auto 2000 Cikampek, GrainSense, Smart Chair, JEJAKBACA, SUNEDU
+  - Tautan `Live` / repo belum diisi (link disembunyikan bila URL kosong)
 - **Experience & Certifications:**
   - Experience item 1 & 2: `[PLACEHOLDER: Role / Organization / Lab]`, `[PLACEHOLDER: Role / Campus Project]`, periode/tahun, deskripsi
   - Certification item 1 & 2: `[PLACEHOLDER: Certification Name]`, penerbit & tahun, ID kredensial / tautan verifikasi

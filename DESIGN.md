@@ -65,9 +65,14 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
   - `HTML`: `#E34F26`
   - `CSS`: `#1572B6` (Light) / `#3B93D6` (Dark)
   - `JavaScript`: `#D4B400` (Light) / `#F7DF1E` (Dark)
+  - `React`: `#61DAFB`
+  - `Vue.js`: `#4FC08D`
   - `Python`: `#3776AB` (Light) / `#4B8BBE` (Dark)
   - `Go`: `#00ADD8`
   - `Next.js`: `#111111` (Light) / `#FFFFFF` (Dark)
+  - `Docker`: `#2496ED`
+  - `GitHub`: `#181717` (Light) / `#FFFFFF` (Dark)
+  - `PostgreSQL`: `#4169E1`
   - `Supabase`: `#3FCF8E`
   - `TinyML` (Lucide `brain`): `#0F6E6A` (Light) / `#4FB8B0` (Dark)
 - **Hero social icons (`pluginData`):**
@@ -142,7 +147,7 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
 | `Theme toggle` | `Light`, `Dark`, `Focus` | `56×32` dalam wrapper sentuh `56×44`, ikon **matahari** (Light) / **bulan** (Dark) |
 | `Nav link` | `Default`, `Active` | Tinggi `40`, padding horizontal `16`, radius `8` |
 | `Navbar` | `Desktop`, `Mobile`, `Menu open` | Desktop `668×64` (`pad [8,16,8,16]`, `gap 32`, `Menu` `gap 8`); Mobile `358×64` (`pad [8,12,8,12]`, `VenDev` kiri, toggle+hamburger kanan `gap 8`); `Menu open` solid `#FFFFFF` / `#161B1A` |
-| `Marquee` | `Default`, `Hover` | `840×64`, 8 stack (`HTML`, `CSS`, `JavaScript`, `Python`, `Go`, `Next.js`, `Supabase`, `TinyML`), fade `32×64` |
+| `Marquee` | `Default`, `Hover` | 2 baris berlawanan arah (baris 1 ke kiri: `HTML`, `CSS`, `JavaScript`, `React`, `Vue`, `Python`; baris 2 ke kanan: `Go`, `Next.js`, `Docker`, `GitHub`, `PostgreSQL`, `Supabase`, `TinyML`), ikon `28×28` dalam slot `32×32`, jarak antar-baris `16`, fade `32` di ujung tiap baris, `overflow: hidden`; tiap baris diulang sampai lebar penuh |
 | `Portrait` | `Rest`, `Hover`, `Tap`, `Focus` | Default `224×280`, di Hero desktop `320×400`, di Hero mobile v2 bulat **`116×116`** (`radius 9999`) |
 | `Project card` | `Default`, `Hover`, `Focus`, `Active`, `Disabled`, `Fallback` | Glass `16 px` + `Glass 88%` (`Fallback` solid tanpa blur), thumbnail, judul, deskripsi, badge logo, link `Demo` & `GitHub` |
 
@@ -154,7 +159,7 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
 1. **Navbar floating:** `absolute`, `x: 386, y: 24`, tinggi `64 px`, logo `VenDev`, menu `About / Skills / Projects / Experience / Contact`, toggle kapsul (matahari Light / bulan Dark).
 2. **Hero (`01 · Hero`):** Horizontal (`gap 64`, padding `[144,120,96,120]`). Kiri: kicker, nama (`Display`), headline (`Heading 2`), intro, 2 tombol (`View Resume` → PDF CV di tab baru, `Contact Me` → `#contact`), baris ikon sosial `GitHub`, `LinkedIn`, `Gmail` (`44×44`, `gap 12`). Kanan: `Portrait` (`320×400`).
 3. **About (`02 · About`):** Borderless dengan garis tipis atas & bawah (`strokeSides [1,0,1,0]`, padding `[80,120,80,120]`, `gap 36`). Header row (`About` kiri, `View Experience →` kanan) → 1 paragraf bio (`width 820`) → baris **4 metrik** (`gap 24`, tanpa border/card).
-4. **Skills (`03 · Skills`):** Vertikal (`padding [88,120,88,120]`), header + `Marquee` `840×64` di tengah.
+4. **Skills (`03 · Skills`):** Vertikal (`padding [88,120,88,120]`), header + `Marquee` 2 baris berlawanan arah, lebar penuh area konten.
 5. **Projects (`04 · Projects`):** Vertikal (`padding [88,120,88,120]`) + **`Projects track (Horizontal Scroll)`** (`overflow: horizontal`, `wrap: false`, `gap 24`, kartu lebar tetap `384 px`). Isi: `ObserverStack` (`Go`), `Data Analyzer CLI` (`Python`), `[PLACEHOLDER: AI Project]` (`AI` + `TinyML`).
 6. **Experience (`05 · Experience`):** 2 kolom (`gap 48`): `Experience` dan `Certifications`.
 7. **Contact & Footer (`06 · Contact & Footer`):** Grid 2 kolom (`gap 64`): info kontak kiri + form card (`width 480`, 3 `Input` + `Send Message`) kanan. Form menggunakan **Formspree** (endpoint `[PLACEHOLDER]`) dengan state **`loading`**, **`success`**, dan **`error`**. Divider `1 px` + Footer (`VenDev`, copyright `[PLACEHOLDER]`, nav links).
@@ -168,7 +173,7 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
    - **Tombol utama:** `View Resume` (primary, PDF CV `public/CV - Roven Angger Djuha Al Haq.pdf` di tab baru) & `Contact Me` (secondary, `#contact`) — kedua tombol tampil, boleh wrap.
    - Tanpa kotak statistik dan tanpa tombol melayang.
 3. **About (`02 · About`):** Padding `[56,16,56,16]`, garis atas & bawah, header row, paragraf bio, **grid metrik 2×2** (`gap 16`).
-4. **Skills (`03 · Skills`):** Padding `[56,16,56,16]`, marquee auto-scroll loop `30s` (bukan scroll manual), `overflow: hidden`.
+4. **Skills (`03 · Skills`):** Padding `[56,16,56,16]`, `Marquee` 2 baris berlawanan arah, auto-scroll loop `30s` (bukan scroll manual), `overflow: hidden`.
 5. **Projects (`04 · Projects`):** Padding `[56,16,56,16]`, **`Projects track (Horizontal Scroll)`** (`overflow: horizontal`, `wrap: false`, `gap 16`, kartu `300 px`).
 6. **Experience (`05 · Experience`):** Padding `[56,16,56,16]`, stack vertikal (`Experience` lalu `Certifications`).
 7. **Contact & Footer (`06 · Contact & Footer`):** Padding `[56,16,40,16]`, stack vertikal: info kontak, form card **Formspree** (`fill`, endpoint `[PLACEHOLDER]`, state `loading`, `success`, `error`), divider, footer.
@@ -180,13 +185,13 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
 - **Toggle tema:** knob geser `200ms ease-out`.
 - **Reveal tema (View Transitions API):** menggunakan **View Transitions API** — lingkaran menyebar dari posisi toggle, durasi **`600ms ease-in-out`**, tepi **feathered `40px`**.
 - **Foto profil:** ganti foto saat `hover` (desktop) / `tap` (mobile) dengan **crossfade `250ms ease-out`**.
-- **Marquee (desktop & mobile):** **auto-scroll loop `30s`**, **pause saat `hover` / `tap`**, ujung fade `32 px`.
+- **Marquee (desktop & mobile):** **auto-scroll loop `30s`**, 2 baris berlawanan arah, kecepatan sama, **pause baris itu saja saat `hover` / `tap` / `focus`**, ujung fade `32 px`.
 
 ---
 
 ## 8. Fallback
 
-- **`prefers-reduced-motion`:** tanpa animasi reveal lingkaran (ganti tema langsung), marquee diam, foto profil tetap dapat diganti.
+- **`prefers-reduced-motion`:** tanpa animasi reveal lingkaran (ganti tema langsung), marquee diam dan semua logo tampil (tanpa duplikat), foto profil tetap dapat diganti.
 - **Browser tanpa dukungan View Transitions API:** pergantian warna tema langsung terjadi tanpa animasi reveal.
 - **Tanpa `backdrop-filter`:** gunakan `Glass fallback` solid opaque (`#FFFFFF` Light / `#161B1A` Dark) dan `Blur/None` (`0 px`).
 - **Menu mobile terbuka:** selalu memakai background solid (`#FFFFFF` Light / `#161B1A` Dark), bukan glass transparan.

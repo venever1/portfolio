@@ -42,9 +42,14 @@
 	--brand-html: #e34f26;
 	--brand-css: #1572b6;
 	--brand-js: #d4b400;
+	--brand-react: #61dafb;
+	--brand-vue: #4fc08d;
 	--brand-python: #3776ab;
 	--brand-go: #00add8;
 	--brand-nextjs: #111111;
+	--brand-docker: #2496ed;
+	--brand-github: #181717;
+	--brand-postgresql: #4169e1;
 	--brand-supabase: #3fcf8e;
 	--brand-tinyml: #0f6e6a;
 
@@ -94,9 +99,14 @@
 	--brand-html: #e34f26;
 	--brand-css: #3b93d6;
 	--brand-js: #f7df1e;
+	--brand-react: #61dafb;
+	--brand-vue: #4fc08d;
 	--brand-python: #4b8bbe;
 	--brand-go: #00add8;
 	--brand-nextjs: #ffffff;
+	--brand-docker: #2496ed;
+	--brand-github: #ffffff;
+	--brand-postgresql: #4169e1;
 	--brand-supabase: #3fcf8e;
 	--brand-tinyml: #4fb8b0;
 

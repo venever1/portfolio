@@ -6,7 +6,7 @@ Selesai = sesuai DESIGN.md di desktop dan mobile, light dan dark.
 - [x] 3. Toggle tema + reveal View Transitions + fallback
 - [x] 4. Hero desktop dan mobile + ganti foto + ikon sosial
 - [x] 5. About + 4 metrik
-- [ ] 6. Marquee logo (pause hover/tap, reduced-motion)
+- [x] 6. Marquee logo (pause hover/tap, reduced-motion)
 - [ ] 7. Projects (geser horizontal, bisa lewat keyboard)
 - [ ] 8. Experience + Certifications
 - [ ] 9. Contact form Formspree + footer

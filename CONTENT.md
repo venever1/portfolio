@@ -13,6 +13,7 @@ Isi semua [PLACEHOLDER]. UI wajib bahasa Inggris.
 ## Links
 - GitHub: https://github.com/venever1
 - LinkedIn: linkedin.com/in/rovenangger 
+- Instagram: https://www.instagram.com/ven.sven/
 - Email: rovenangger@proton.me
 - Formspree endpoint: https://formspree.io/f/xzegyeyr
 

@@ -1,5 +1,5 @@
 # CONTENT.md
-Konten aktual landing page (UI wajib bahasa Inggris). Tidak ada `[PLACEHOLDER]` pada konten; URL `site` masih `[PLACEHOLDER]` di `src/layouts/Layout.astro`.
+Konten aktual landing page (UI wajib bahasa Inggris). Tidak ada `[PLACEHOLDER]` pada konten; URL `site` adalah `https://rovenangger.vercel.app/`.
 
 ## Hero
 - Name: Roven Angger Djuha Al Haq

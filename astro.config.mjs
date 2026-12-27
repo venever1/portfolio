@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
+	site: 'https://rovenangger.vercel.app',
 	vite: {
 		css: {
 			transformer: 'lightningcss',

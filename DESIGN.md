@@ -233,11 +233,11 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`, disinkr
 
 ---
 
-## 11. Status Konten & `[PLACEHOLDER]`
+## 11. Status Konten & Metadata
 
-Tidak ada `[PLACEHOLDER]` pada konten UI. Seluruh identitas, tautan sosial, metrik, proyek, pengalaman, sertifikasi, dan kontak sudah terisi sesuai `CONTENT.md`.
+Tidak ada `[PLACEHOLDER]` pada konten UI maupun metadata. Seluruh identitas, tautan sosial, metrik, proyek, pengalaman, sertifikasi, dan kontak sudah terisi sesuai `CONTENT.md`. URL produksi: `https://rovenangger.vercel.app/`.
 
-Satu-satunya placeholder ada di metadata:
-- `site = '[PLACEHOLDER]'` di `src/layouts/Layout.astro` untuk `canonical`, `og:url`, dan `og:image` sampai domain produksi ditetapkan.
+Metadata:
+- `site` di `astro.config.mjs` (dan fallback di `src/layouts/Layout.astro`) memakai `https://rovenangger.vercel.app`; `canonical`, `og:url`, `og:image`, dan `twitter:image` memakai URL absolut.
 - Deskripsi meta ≤160 karakter.
-- Favicon `public/favicon.svg` berupa huruf "V" warna Primary; `og:image` sementara memakai `Photo-A.webp`.
+- Favicon `public/favicon.svg` berupa huruf "V" warna Primary; `og:image` memakai `public/og-image.png` (PNG 1200×630) dengan brand, nama, dan role.

@@ -1,46 +1,38 @@
-# Astro Starter Kit: Basics
+# VenDev — Portfolio
+
+Portofolio pribadi Roven Angger Djuha Al Haq, mahasiswa Mechatronics & AI di Universitas Pendidikan Indonesia. Berfokus pada full-stack web development, machine learning, dan IoT.
+
+Live: https://rovenangger.vercel.app/
+
+## Stack
+
+- Astro 7 (static site)
+- TypeScript di script komponen Astro
+- CSS vanilla dengan custom properties dan design tokens (light/dark)
+- Aset WebP dan ikon SVG
+- Deploy: Vercel
+
+## Menjalankan
+
+Butuh Node.js >= 22.23.4 dan npm.
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # output ke dist/
+npm run preview  # pratinjau hasil build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Struktur
 
-## 🚀 Project Structure
+- `src/pages/index.astro` — halaman utama
+- `src/components/` — section dan komponen UI
+- `src/layouts/Layout.astro` — head, meta, Open Graph
+- `src/styles/` — design tokens dan style global
+- `public/` — aset statis (favicon, `og-image.png`, gambar, CV)
+- `originals/` — gambar proyek resolusi penuh (gitignored)
 
-Inside of your Astro project, you'll see the following folders and files:
+## Dokumen
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `DESIGN.md` — keputusan visual dan motion
+- `CONTENT.md` — teks dan tautan

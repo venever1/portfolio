@@ -50,6 +50,12 @@ Summary: Designed an integrated platform connecting students, volunteers, and do
 Role : UI/UX Designer & Database
 Stack : JavaFX FXML, MySQL, ERD Design
 
+## Contact
+- Invitation: Let's work together
+- Email: rovenangger@proton.me
+- GitHub: https://github.com/venever1
+- LinkedIn: linkedin.com/in/rovenangger
+
 ## Experience
 1. Role : Head of Interest and Talent Development
 Organization : Himatronika - AI (Mechatronics and Artificial Intelligence Student Association)

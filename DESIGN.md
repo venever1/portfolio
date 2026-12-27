@@ -164,7 +164,7 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
 4. **Skills (`03 · Skills`):** Vertikal (`padding [88,120,88,120]`), header + `Marquee` 2 baris berlawanan arah, lebar penuh area konten.
 5. **Projects (`04 · Projects`):** Grid **2 kolom** desktop (`gap 32`), tanpa geser horizontal. Tiap proyek: gambar 16:10 radius `16` + border `1 px` (screenshot `cover` dari atas, poster `contain` dengan latar `Surface`), judul + `Live ↗` (hanya jika ada URL), deskripsi ringkas maks 3 baris, deretan logo stack `24 px` gap `12` (tanpa teks). Tampil 2 proyek awal + tombol `View 3 More Projects` / `Show Less` (`aria-expanded`). Data final dari `CONTENT.md` (5 proyek).
 6. **Experience (`05 · Experience`):** 2 kolom (`gap 48`): `Experience` dan `Certifications`.
-7. **Contact & Footer (`06 · Contact & Footer`):** Grid 2 kolom (`gap 64`): info kontak kiri + form card (`width 480`, 3 `Input` + `Send Message`) kanan. Form menggunakan **Formspree** (endpoint `[PLACEHOLDER]`) dengan state **`loading`**, **`success`**, dan **`error`**. Divider `1 px` + Footer (`VenDev`, copyright `[PLACEHOLDER]`, nav links).
+7. **Contact & Footer (`06 · Contact & Footer`):** Desktop grid 2 kolom (`gap 64`): kiri: `VenDev` + deskripsi 2 baris + ikon GitHub/LinkedIn/Gmail; kanan: tombol bulat back-to-top + link navigasi (Home, About, Skills, Projects, Experience, Contact). Atas: "Let's work together" rata tengah. Bawah: divider + copyright `© 2026 Roven Angger Djuha Al Haq. All rights reserved`. Mobile: satu kolom vertikal, rata tengah. Tidak ada formular Contact/Formspree.
 
 ### Mobile (`390 px`, Light & Dark)
 1. **Navbar floating:** `absolute`, `x: 16, y: 24`, lebar `358 px` (margin `16`), tinggi `64 px`. Logo `VenDev` di kiri; toggle + hamburger di kanan (`gap 8`, area sentuh min `44×44`).
@@ -178,7 +178,7 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
 4. **Skills (`03 · Skills`):** Padding `[56,16,56,16]`, `Marquee` 2 baris berlawanan arah, auto-scroll loop `30s` (bukan scroll manual), `overflow: hidden`.
 5. **Projects (`04 · Projects`):** Padding `[56,16,56,16]`, grid **1 kolom**, tanpa geser horizontal, gambar 16:10 radius `16` + border `1 px`, deskripsi maks 3 baris, logo stack `24 px`. Tampil 2 proyek awal + tombol `View 3 More Projects` / `Show Less`.
 6. **Experience (`05 · Experience`):** Padding `[56,16,56,16]`, stack vertikal (`Experience` lalu `Certifications`).
-7. **Contact & Footer (`06 · Contact & Footer`):** Padding `[56,16,40,16]`, stack vertikal: info kontak, form card **Formspree** (`fill`, endpoint `[PLACEHOLDER]`, state `loading`, `success`, `error`), divider, footer.
+7. **Contact & Footer (`06 · Contact & Footer`):** Padding `[56,16,40,16]`, stack vertikal: "Let's work together" rata tengah, `VenDev` + deskripsi 2 baris + ikon GitHub/LinkedIn/Gmail, tombol back-to-top + link navigasi, divider, copyright `© 2026 Roven Angger Djuha Al Haq. All rights reserved`. Tidak ada formular Contact/Formspree.
 
 ---
 

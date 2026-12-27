@@ -10,7 +10,7 @@ const experiences = [
 	{
 		role: 'Fields Operations Committee',
 		organization: 'PLKM (Student Leadership Education and Training) - Indonesia University of Education',
-		period: 'May 2026 - June 2026',
+		period: 'May 2026 – June 2026',
 		description:
 			'Enforced event rules and administered disciplinary measures to maintain order, and coordinated with other committees, including the event division, to ensure smooth on-site event operations throughout the program.',
 	},
@@ -47,9 +47,9 @@ const moreLabel = `View ${certifications.length - visibleCount} More Certificati
 				}
 			</div>
 
-			<div class="certifications" aria-labelledby="heading-certifications">
+			<div class="certifications" role="group" aria-labelledby="heading-certifications">
 				<h3 id="heading-certifications" class="col-title">Certifications</h3>
-				<ul class="certifications-list">
+				<ul class="certifications-list" id="certifications-list">
 					{
 						certifications.map((cert, index) => (
 							<li class="certification-item" hidden={index >= visibleCount ? true : undefined}>
@@ -104,8 +104,8 @@ const moreLabel = `View ${certifications.length - visibleCount} More Certificati
 
 	.col-title {
 		font-family: var(--font-heading);
-		font-size: var(--text-h3-size);
-		line-height: var(--text-h3-lh);
+		font-size: var(--text-h2-size);
+		line-height: var(--text-h2-lh);
 		font-weight: var(--weight-bold);
 		color: var(--color-text);
 		margin: 0;

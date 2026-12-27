@@ -10,8 +10,12 @@ interface Props {
 
 const {
 	title = 'VenDev — Roven Angger Djuha Al Haq | Mechatronics & AI Student',
-	description = 'Portfolio of Roven Angger Djuha Al Haq, Mechatronics & AI student at Universitas Pendidikan Indonesia focusing on full-stack web development, machine learning, and IoT.',
+	description = 'Portfolio of Roven Angger Djuha Al Haq, Mechatronics & AI student at Universitas Pendidikan Indonesia. Full-stack web, machine learning, and IoT projects.',
 } = Astro.props;
+
+const site = '[PLACEHOLDER]';
+const canonicalUrl = `${site}/`;
+const ogImage = `${site}/images/Photo-Hero/Photo-A.webp`;
 ---
 
 <!doctype html>
@@ -37,9 +41,25 @@ const {
 			})();
 		</script>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0e1211" media="(prefers-color-scheme: dark)" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="VenDev" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="600" />
+		<meta property="og:image:height" content="600" />
+		<meta property="og:image:alt" content="Portrait of Roven Angger Djuha Al Haq" />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link

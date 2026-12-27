@@ -54,7 +54,7 @@ const socials = [
 				height="400"
 				class="portrait-img portrait-b"
 				aria-hidden="true"
-				loading="eager"
+				loading="lazy"
 				decoding="async"
 			/>
 		</button>
@@ -86,7 +86,7 @@ const socials = [
 		<a href="#contact" class="btn btn-secondary">Contact Me</a>
 	</div>
 
-	<div class="hero-social" aria-label="Social links">
+	<div class="hero-social" role="group" aria-label="Social links">
 		{
 			socials.map((item) => (
 				<a
@@ -120,6 +120,16 @@ const socials = [
 			const isAlt = btn.classList.toggle('is-alt');
 			btn.setAttribute('aria-pressed', String(isAlt));
 		});
+
+		const altImage = btn.querySelector<HTMLImageElement>('.portrait-b');
+		const warmAltImage = () => {
+			if (!altImage) return;
+			altImage.loading = 'eager';
+			altImage.decode?.().catch(() => {});
+		};
+		btn.addEventListener('pointerenter', warmAltImage, { once: true, passive: true });
+		btn.addEventListener('focus', warmAltImage, { once: true });
+		btn.addEventListener('touchstart', warmAltImage, { once: true, passive: true });
 	});
 </script>
 
@@ -367,7 +377,7 @@ const socials = [
 				'actions  actions';
 			column-gap: var(--space-16);
 			row-gap: 0;
-			padding: 112px var(--page-gutter) var(--space-48);
+			padding: 112px 20px var(--space-48);
 		}
 
 		.hero-portrait-wrap {

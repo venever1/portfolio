@@ -71,14 +71,25 @@
 		});
 	}
 
-	function applyTheme(theme: Theme) {
+	function applyTheme(theme: Theme, persist = true) {
 		root.setAttribute('data-theme', theme);
-		try {
-			localStorage.setItem('theme', theme);
-		} catch {
-			// Ignore storage errors (private mode, blocked storage)
+		if (persist) {
+			try {
+				localStorage.setItem('theme', theme);
+			} catch {
+				// Ignore storage errors (private mode, blocked storage)
+			}
 		}
 		syncToggleState(theme);
+	}
+
+	function hasStoredThemePreference(): boolean {
+		try {
+			const stored = localStorage.getItem('theme');
+			return stored === 'light' || stored === 'dark';
+		} catch {
+			return false;
+		}
 	}
 
 	function handleToggle(event: MouseEvent) {
@@ -120,6 +131,13 @@
 			root.style.removeProperty('--vt-end-radius');
 		});
 	}
+
+	// Follow OS theme changes while the visitor has no stored manual preference
+	const colorSchemeMq = window.matchMedia('(prefers-color-scheme: dark)');
+	colorSchemeMq.addEventListener('change', (event) => {
+		if (hasStoredThemePreference()) return;
+		applyTheme(event.matches ? 'dark' : 'light', false);
+	});
 
 	// Sync initial ARIA state with the theme already set by the inline <head> script
 	syncToggleState(getCurrentTheme());

@@ -1,12 +1,12 @@
 # DESIGN.md — VenDev Portfolio (AI & Software)
 
-Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
+Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`, disinkronkan dengan implementasi Astro saat ini:
 - Halaman **`00 · Design System`** (id `3`)
 - Halaman **`01 · Mockup`** (id `4294968837`)
 - Halaman **`Archive`** (id `4294969729`) — menyimpan Hero mobile v1 yang diarsipkan (tidak dihapus)
 - Halaman **`Backup Page`** (id `4294967755`)
 
-> Semua nilai di dokumen ini diambil langsung dari file desain. Jika suatu nilai tidak tercatat di file, ditandai sebagai **`belum ada`**.
+> Semua nilai di dokumen ini berasal dari file desain dan keputusan implementasi yang sudah disetujui. Jika suatu nilai tidak tercatat di file, ditandai sebagai **`belum ada`**.
 
 ---
 
@@ -75,11 +75,13 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
   - `PostgreSQL`: `#4169E1`
   - `Supabase`: `#3FCF8E`
   - `TinyML` (Lucide `brain`): `#0F6E6A` (Light) / `#4FB8B0` (Dark)
-- **Hero social icons (`pluginData`):**
+- **Social icons (Hero & Contact footer):**
   - Default: `Text muted` (`#626A74` Light / `#A8B4AE` Dark)
   - Hover `GitHub`: `#181717` (Light) / `#FFFFFF` (Dark)
   - Hover `LinkedIn`: `#0A66C2` (Light & Dark)
   - Hover `Gmail`: `#EA4335` (Light & Dark)
+  - Hover `Instagram`: `#E4405F` (Light & Dark) — hanya di Contact footer
+  - Hero menampilkan `GitHub`, `LinkedIn`, `Gmail`; Contact footer menampilkan `GitHub`, `LinkedIn`, `Gmail`, `Instagram`.
 
 ---
 
@@ -155,19 +157,19 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
 
 ## 6. Layout Tiap Section (`01 · Mockup`)
 
-> Container bersama `.section-container` (`max-width 1440`, `margin auto`, padding horizontal `120` / `48` / `16`) dipakai About, Skills, Projects. Jarak antar section `96 px` desktop, `56 px` mobile.
+> Container bersama `.section-container` (`max-width 1440`, `margin auto`, padding horizontal `120` / `48` / `16`, padding-block `48` desktop / `28` mobile) dipakai About, Skills, Projects, Experience, Contact. Hero memakai `max-width 1440` dengan padding horizontal `120` / `48` / `20` (mobile tetap `20`). Jarak antar section `96 px` desktop, `56 px` mobile, termasuk sebelum Contact.
 
 ### Desktop (`1440 px`, Light & Dark)
-1. **Navbar floating:** `absolute`, `x: 386, y: 24`, tinggi `64 px`, logo `VenDev`, menu `About / Skills / Projects / Experience / Contact`, toggle kapsul (matahari Light / bulan Dark).
+1. **Navbar floating:** `fixed` di tengah atas (`top: 24`), tinggi `64 px`, logo `VenDev`, menu `About / Skills / Projects / Experience / Contact`, toggle kapsul (matahari Light / bulan Dark).
 2. **Hero (`01 · Hero`):** Horizontal (`gap 64`, padding `[144,120,96,120]`). Kiri: kicker, nama (`Display`), headline (`Heading 2`), intro, 2 tombol (`View Resume` → PDF CV di tab baru, `Contact Me` → `#contact`), baris ikon sosial `GitHub`, `LinkedIn`, `Gmail` (`44×44`, `gap 12`). Kanan: `Portrait` (`320×400`).
-3. **About (`02 · About`):** Borderless dengan garis tipis atas & bawah (`strokeSides [1,0,1,0]`, padding `[80,120,80,120]`, `gap 36`). Header row (`About` kiri, `View Experience →` kanan) → 1 paragraf bio (`width 820`) → baris **4 metrik** (`gap 24`, tanpa border/card).
-4. **Skills (`03 · Skills`):** Vertikal (`padding [88,120,88,120]`), header + `Marquee` 2 baris berlawanan arah, lebar penuh area konten.
-5. **Projects (`04 · Projects`):** Grid **2 kolom** desktop (`gap 32`), tanpa geser horizontal. Tiap proyek: gambar 16:10 radius `16` + border `1 px` (screenshot `cover` dari atas, poster `contain` dengan latar `Surface`), judul + `Live ↗` (hanya jika ada URL), deskripsi ringkas maks 3 baris, deretan logo stack `24 px` gap `12` (tanpa teks). Tampil 2 proyek awal + tombol `View 3 More Projects` / `Show Less` (`aria-expanded`). Data final dari `CONTENT.md` (5 proyek).
-6. **Experience (`05 · Experience`):** 2 kolom (`gap 48`): `Experience` dan `Certifications`.
-7. **Contact & Footer (`06 · Contact & Footer`):** Desktop grid 2 kolom (`gap 64`): kiri: `VenDev` + deskripsi 2 baris + ikon GitHub/LinkedIn/Gmail; kanan: tombol bulat back-to-top + link navigasi (Home, About, Skills, Projects, Experience, Contact). Atas: "Let's work together" rata tengah. Bawah: divider + copyright `© 2026 Roven Angger Djuha Al Haq. All rights reserved`. Mobile: satu kolom vertikal, rata tengah. Tidak ada formular Contact/Formspree.
+3. **About (`02 · About`):** Borderless dengan garis tipis atas & bawah (`strokeSides [1,0,1,0]`, container padding-block `48`, `gap 32`). Header row (`About` kiri, `View Experience →` kanan) → 1 paragraf bio (`width 820`) → baris **4 metrik** (`gap 24`, tanpa border/card).
+4. **Skills (`03 · Skills`):** Vertikal (container padding-block `48`), header + `Marquee` 2 baris berlawanan arah, lebar penuh area konten.
+5. **Projects (`04 · Projects`):** Grid **2 kolom** desktop (`gap 48` baris / `32` kolom), tanpa geser horizontal. Tiap proyek: gambar 16:10 radius `16` + border `1 px` (screenshot `cover` dari atas, poster `contain` dengan latar `Surface`), judul + `Live ↗` (hanya jika ada URL), deskripsi ringkas maks 3 baris, deretan logo stack `24 px` gap `12` (tanpa teks). Tampil 2 proyek awal + tombol `View 3 More Projects` / `Show Less` (`aria-expanded`). Data final dari `CONTENT.md` (5 proyek). Aset gambar proyek: WebP q80, lebar maks `1200 px`, target `<200 KB` per file, tanpa crop; file asli disimpan di `originals/` (gitignored).
+6. **Experience (`05 · Experience`):** 2 kolom (`gap 48`): `Experience` dan `Certifications`; kedua judul kolom memakai ukuran `Heading 2` (`31/38`), judul role `Heading 3` (`25/30`). `Certifications` menampilkan 4 item awal + tombol `View 3 More Certifications` / `Show Less` (`aria-expanded`, `aria-controls="certifications-list"`).
+7. **Contact & Footer (`06 · Contact & Footer`):** Container padding-block `48` (sama dengan section lain). Atas: "Let's work together" rata tengah + tombol CTA `Work with Ven` (`mailto:rovenangger@proton.me`). Footer grid 2 kolom (`gap 64`): kiri: `VenDev` + deskripsi 2 baris + ikon GitHub/LinkedIn/Gmail/Instagram; kanan: tombol bulat back-to-top + link navigasi (Home, About, Skills, Projects, Experience, Contact). Bawah: divider + copyright `© 2026 Roven Angger Djuha Al Haq. All rights reserved`. Mobile: satu kolom vertikal, rata tengah. Tidak ada formular Contact/Formspree.
 
 ### Mobile (`390 px`, Light & Dark)
-1. **Navbar floating:** `absolute`, `x: 16, y: 24`, lebar `358 px` (margin `16`), tinggi `64 px`. Logo `VenDev` di kiri; toggle + hamburger di kanan (`gap 8`, area sentuh min `44×44`).
+1. **Navbar floating:** `fixed` di tengah atas (`top: 24`), lebar `358 px` (margin `16`), tinggi `64 px`. Logo `VenDev` di kiri; toggle + hamburger di kanan (`gap 8`, area sentuh min `44×44`).
 2. **Hero v2 (`01 · Hero`):** Vertikal (`padding [112,20,48,20]`, `gap 24`):
    - **Baris profil (1 baris, `gap 16`):** Kiri: foto bulat `116×116` (`tap` untuk ganti foto). Kanan: nama (`League Spartan Bold 24/28`, boleh 2 baris), role **`"Mechatronics & AI Student"`** *(diperbarui dari `"Mahasiswa Mechatronics & Artificial Intelligence"` di mockup)*, ikon `GitHub`, `LinkedIn`, `Gmail` (`44×44`, `gap 12`).
    - **Headline besar (`Heading 1`):** `"Turning ideas into "` + **`"intelligent"`** (`Accent`) + `" software."`
@@ -177,16 +179,16 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
 3. **About (`02 · About`):** Padding `[56,16,56,16]`, garis atas & bawah, header row, paragraf bio, **grid metrik 2×2** (`gap 16`).
 4. **Skills (`03 · Skills`):** Padding `[56,16,56,16]`, `Marquee` 2 baris berlawanan arah, auto-scroll loop `30s` (bukan scroll manual), `overflow: hidden`.
 5. **Projects (`04 · Projects`):** Padding `[56,16,56,16]`, grid **1 kolom**, tanpa geser horizontal, gambar 16:10 radius `16` + border `1 px`, deskripsi maks 3 baris, logo stack `24 px`. Tampil 2 proyek awal + tombol `View 3 More Projects` / `Show Less`.
-6. **Experience (`05 · Experience`):** Padding `[56,16,56,16]`, stack vertikal (`Experience` lalu `Certifications`).
-7. **Contact & Footer (`06 · Contact & Footer`):** Padding `[56,16,40,16]`, stack vertikal: "Let's work together" rata tengah, `VenDev` + deskripsi 2 baris + ikon GitHub/LinkedIn/Gmail, tombol back-to-top + link navigasi, divider, copyright `© 2026 Roven Angger Djuha Al Haq. All rights reserved`. Tidak ada formular Contact/Formspree.
+6. **Experience (`05 · Experience`):** Padding `[56,16,56,16]`, stack vertikal (`gap 40`): `Experience` lalu `Certifications`; kedua judul kolom memakai ukuran `Heading 2` (`31/38`).
+7. **Contact & Footer (`06 · Contact & Footer`):** Padding `[56,16,56,16]` (sama dengan section lain), stack vertikal: "Let's work together" rata tengah + tombol CTA `Work with Ven`, `VenDev` + deskripsi 2 baris + ikon GitHub/LinkedIn/Gmail/Instagram, tombol back-to-top + link navigasi, divider, copyright `© 2026 Roven Angger Djuha Al Haq. All rights reserved`. Tidak ada formular Contact/Formspree.
 
 ---
 
 ## 7. Motion & Interaksi
 
-- **Toggle tema:** knob geser `200ms ease-out`.
+- **Toggle tema:** knob geser `200ms ease-out`. Jika belum ada preferensi manual di `localStorage`, perubahan `prefers-color-scheme` dari OS langsung diikuti; setelah toggle manual, preferensi manual yang dipakai.
 - **Reveal tema (View Transitions API):** menggunakan **View Transitions API** — lingkaran menyebar dari posisi toggle, durasi **`600ms ease-in-out`**, tepi **feathered `40px`**.
-- **Foto profil:** ganti foto saat `hover` (desktop) / `tap` (mobile) dengan **crossfade `250ms ease-out`**.
+- **Foto profil:** ganti foto saat `hover` (desktop) / `tap` (mobile) dengan **crossfade `250ms ease-out`**. Foto B memakai `loading="lazy"` dan di-decode saat interaksi pertama (`pointerenter` / `focus` / `touchstart`) agar crossfade tetap mulus.
 - **Marquee (desktop & mobile):** **auto-scroll loop `30s`**, 2 baris berlawanan arah, kecepatan sama, **pause baris itu saja saat `hover` / `tap` / `focus`**, ujung fade `32 px`.
 
 ---
@@ -195,6 +197,7 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
 
 - **`prefers-reduced-motion`:** tanpa animasi reveal lingkaran (ganti tema langsung), marquee diam dan semua logo tampil (tanpa duplikat), foto profil tetap dapat diganti.
 - **Browser tanpa dukungan View Transitions API:** pergantian warna tema langsung terjadi tanpa animasi reveal.
+- **Perubahan tema OS saat halaman terbuka:** jika belum ada preferensi manual tersimpan, tema mengikuti `prefers-color-scheme` tanpa animasi reveal.
 - **Tanpa `backdrop-filter`:** gunakan `Glass fallback` solid opaque (`#FFFFFF` Light / `#161B1A` Dark) dan `Blur/None` (`0 px`).
 - **Menu mobile terbuka:** selalu memakai background solid (`#FFFFFF` Light / `#161B1A` Dark), bukan glass transparan.
 
@@ -212,6 +215,8 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
 - **Label aksesibilitas / tooltip:** setiap badge logo-only `32×32` dan ikon sosial Hero menyimpan `ariaLabel` & `tooltip` di `pluginData` / `description`.
 - **Skip link:** sediakan link **"Skip to content"** di awal DOM (tampil saat fokus keyboard) yang langsung mengarah ke `#main`.
 - **Navigasi keyboard:** semua link, tombol, toggle tema, hamburger/close menu mobile (termasuk `Escape` untuk menutup), ikon sosial, dan kartu proyek harus dapat dijangkau & dioperasikan dengan `Tab` / `Shift+Tab` / `Enter` / `Space`.
+- **Menu mobile (dialog):** fokus terkurung di dalam dialog selama terbuka (konten lain `inert` + focus trap `Tab`/`Shift+Tab`); `Escape` menutup menu dan mengembalikan fokus ke tombol pembuka; setelah link menu dipilih, fokus pindah ke heading section tujuan.
+- **ARIA:** tombol toggle sertifikasi memakai `aria-controls="certifications-list"` yang valid; grup ikon sosial dan kolom sertifikasi memakai `role="group"` dengan label yang sesuai.
 
 ---
 
@@ -228,38 +233,11 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`:
 
 ---
 
-## 11. Daftar `[PLACEHOLDER]` yang Masih Kosong
+## 11. Status Konten & `[PLACEHOLDER]`
 
-Berikut seluruh bagian yang masih berisi `[PLACEHOLDER]` di `01 · Mockup` dan perlu diisi dengan data asli sebelum produksi:
+Tidak ada `[PLACEHOLDER]` pada konten UI. Seluruh identitas, tautan sosial, metrik, proyek, pengalaman, sertifikasi, dan kontak sudah terisi sesuai `CONTENT.md`.
 
-- **Identitas / Hero:**
-  - `VENDEV · [PLACEHOLDER]` (kicker desktop)
-  - `[PLACEHOLDER: Full Name]`
-  - `[PLACEHOLDER: brief 1–2 sentence summary of your project focus.]` / `[PLACEHOLDER]` (deskripsi Hero)
-  - `[PLACEHOLDER: Profile photo]` (Foto A & Foto B)
-   - **CV Link:** `public/CV - Roven Angger Djuha Al Haq.pdf` (tombol `View Resume` di Hero)
-- **Tautan Sosial:**
-  - GitHub: **`https://github.com/venever1`** *(sudah terisi di Hero)* — di section Contact masih `GitHub: [PLACEHOLDER]`
-  - LinkedIn: `[PLACEHOLDER]`
-  - Gmail: `mailto:[PLACEHOLDER]`
-- **About & Metrik (4 item):**
-  - Paragraf bio tambahan (`[PLACEHOLDER: Short 2–3 sentence summary...]`)
-  - Metrik 1: `[PLACEHOLDER]` — `GPA · Mechatronics Engineering`
-  - Metrik 2: `[PLACEHOLDER]` — `AI & Software Projects`
-  - Metrik 3: `[PLACEHOLDER]` — `Certifications`
-  - Metrik 4: `[PLACEHOLDER]` — `Languages`
-- **Projects (5 proyek, data final di `CONTENT.md`):**
-  - Auto 2000 Cikampek, GrainSense, Smart Chair, JEJAKBACA, SUNEDU
-  - Tautan `Live` / repo belum diisi (link disembunyikan bila URL kosong)
-- **Experience & Certifications:**
-  - Experience item 1 & 2: `[PLACEHOLDER: Role / Organization / Lab]`, `[PLACEHOLDER: Role / Campus Project]`, periode/tahun, deskripsi
-  - Certification item 1 & 2: `[PLACEHOLDER: Certification Name]`, penerbit & tahun, ID kredensial / tautan verifikasi
-- **Contact & Footer:**
-  - **Formspree endpoint:** `[PLACEHOLDER: https://formspree.io/f/...]` (wajib mendukung state `loading`, `success`, dan `error`)
-  - Kalimat ajakan (`[PLACEHOLDER: Brief invitation...]`)
-  - Email (`[PLACEHOLDER: email@domain.com]`)
-  - Tautan GitHub & LinkedIn di Contact
-  - Placeholder input form (`Your Name`, `email@domain.com`, `Write your message...`)
-  - Copyright footer (`[PLACEHOLDER: Year · Full Name]`)
-- **Catatan kecil untuk implementasi kode:**
-  - Pada tampilan Mobile `About` 2×2 di mockup, teks `[PLACEHOLDER]` (gaya `Heading 3` `25 px`) sedikit turun baris pada tanda `]` — saat nilai asli diisi (angka singkat seperti GPA/jumlah), hal ini akan teratasi otomatis.
+Satu-satunya placeholder ada di metadata:
+- `site = '[PLACEHOLDER]'` di `src/layouts/Layout.astro` untuk `canonical`, `og:url`, dan `og:image` sampai domain produksi ditetapkan.
+- Deskripsi meta ≤160 karakter.
+- Favicon `public/favicon.svg` berupa huruf "V" warna Primary; `og:image` sementara memakai `Photo-A.webp`.

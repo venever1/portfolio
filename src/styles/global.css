@@ -91,7 +91,7 @@ pre {
 
 @media (max-width: 820px) {
 	:root {
-		--page-gutter: 20px;
+		--page-gutter: 16px;
 	}
 
 	.section-container {

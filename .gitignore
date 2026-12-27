@@ -1,3 +1,6 @@
+# original full-resolution project images (outside public/)
+originals/
+
 # build output
 dist/
 

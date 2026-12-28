@@ -188,14 +188,15 @@ Sumber kebenaran tunggal dari file FigCraft `Portfolio VenDev.figcraft`, disinkr
 
 - **Toggle tema:** knob geser `200ms ease-out`. Jika belum ada preferensi manual di `localStorage`, perubahan `prefers-color-scheme` dari OS langsung diikuti; setelah toggle manual, preferensi manual yang dipakai.
 - **Reveal tema (View Transitions API):** menggunakan **View Transitions API** — lingkaran menyebar dari posisi toggle, durasi **`600ms ease-in-out`**, tepi **feathered `40px`**.
-- **Foto profil:** ganti foto saat `hover` (desktop) / `tap` (mobile) dengan **crossfade `250ms ease-out`**. Foto B memakai `loading="lazy"` dan di-decode saat interaksi pertama (`pointerenter` / `focus` / `touchstart`) agar crossfade tetap mulus.
+- **Foto profil:** ganti foto saat `hover` (desktop) / `tap` (mobile) / `Enter`–`Space` (keyboard) dengan **pixel dissolve `12×12`** (`144` sel, warna sel mengikuti `Background` tema), total **`400ms`**, urutan sel acak, foto tertukar di titik tengah animasi, tanpa hint teks. Crossfade `250ms ease-out` (`--duration-portrait`) tetap menjadi transisi dasar gambar. Foto B memakai `loading="lazy"` dan di-decode saat interaksi pertama (`pointerenter` / `focus` / `touchstart`) agar transisi tetap mulus.
+- **Announce saat load pertama:** sekali per sesi (`sessionStorage` `vdev:portrait-announced`), `600ms` setelah `load` dan Photo-B selesai di-decode, hero memutar pixel dissolve **A → B** lalu **tetap di Photo B** (`aria-pressed="true"`). Dibatalkan jika user berinteraksi lebih dulu; dilewati bila hero tidak terlihat, tab tidak aktif, atau `prefers-reduced-motion: reduce`.
 - **Marquee (desktop & mobile):** **auto-scroll loop `30s`**, 2 baris berlawanan arah, kecepatan sama, **pause baris itu saja saat `hover` / `tap` / `focus`**, ujung fade `32 px`.
 
 ---
 
 ## 8. Fallback
 
-- **`prefers-reduced-motion`:** tanpa animasi reveal lingkaran (ganti tema langsung), marquee diam dan semua logo tampil (tanpa duplikat), foto profil tetap dapat diganti.
+- **`prefers-reduced-motion`:** tanpa animasi reveal lingkaran (ganti tema langsung), marquee diam dan semua logo tampil (tanpa duplikat), foto profil tetap dapat diganti tetapi berganti langsung tanpa pixel dissolve, dan announce saat load dilewati.
 - **Browser tanpa dukungan View Transitions API:** pergantian warna tema langsung terjadi tanpa animasi reveal.
 - **Perubahan tema OS saat halaman terbuka:** jika belum ada preferensi manual tersimpan, tema mengikuti `prefers-color-scheme` tanpa animasi reveal.
 - **Tanpa `backdrop-filter`:** gunakan `Glass fallback` solid opaque (`#FFFFFF` Light / `#161B1A` Dark) dan `Blur/None` (`0 px`).

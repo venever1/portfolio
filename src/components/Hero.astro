@@ -57,6 +57,7 @@ const socials = [
 				loading="lazy"
 				decoding="async"
 			/>
+			<div class="portrait-pixels" aria-hidden="true" data-portrait-pixels></div>
 		</button>
 	</div>
 
@@ -114,23 +115,242 @@ const socials = [
 
 <script>
 	const portraitBtns = document.querySelectorAll<HTMLButtonElement>('[data-portrait-toggle]');
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	const PIXEL_VISIBLE_MS = 140;
+	const PIXEL_LABEL = 'portrait-pixel';
+	const ANNOUNCE_KEY = 'vdev:portrait-announced';
+	const ANNOUNCE_DELAY_MS = 600;
+
+	type PortraitState = {
+		animating: boolean;
+		pending: boolean | null;
+		pressed: boolean;
+		warm: (() => void) | null;
+		announce: { timer: number; settleTimer: number; cancelled: boolean } | null;
+	};
+
+	const states = new WeakMap<HTMLButtonElement, PortraitState>();
+
+	const readGrid = (btn: HTMLButtonElement) => {
+		const value = parseInt(getComputedStyle(btn).getPropertyValue('--portrait-grid'), 10);
+		return Number.isFinite(value) && value > 1 ? value : 12;
+	};
+
+	const readTotalMs = (btn: HTMLButtonElement) => {
+		const raw = getComputedStyle(btn).getPropertyValue('--duration-portrait-pixel').trim();
+		const value = parseFloat(raw);
+		if (!Number.isFinite(value)) return 400;
+		return raw.endsWith('ms') ? value : value * 1000;
+	};
+
+	const buildPixels = (btn: HTMLButtonElement) => {
+		const layer = btn.querySelector<HTMLElement>('[data-portrait-pixels]');
+		if (!layer || layer.childElementCount > 0) return layer;
+		const grid = readGrid(btn);
+		const size = 100 / grid;
+		const fragment = document.createDocumentFragment();
+		for (let i = 0; i < grid * grid; i++) {
+			const cell = document.createElement('div');
+			cell.className = PIXEL_LABEL;
+			cell.style.width = `${size}%`;
+			cell.style.height = `${size}%`;
+			cell.style.left = `${(i % grid) * size}%`;
+			cell.style.top = `${Math.floor(i / grid) * size}%`;
+			fragment.appendChild(cell);
+		}
+		layer.appendChild(fragment);
+		return layer;
+	};
+
+	const shuffle = (items: number[]) => {
+		for (let i = items.length - 1; i > 0; i--) {
+			const j = Math.floor(Math.random() * (i + 1));
+			[items[i], items[j]] = [items[j], items[i]];
+		}
+		return items;
+	};
+
+	const setAlt = (btn: HTMLButtonElement, alt: boolean) => {
+		btn.classList.toggle('is-alt', alt);
+	};
+
+	const requestAlt = (btn: HTMLButtonElement, alt: boolean) => {
+		const state = states.get(btn);
+		if (!state) return;
+
+		if (state.animating) {
+			state.pending = alt;
+			return;
+		}
+		if (btn.classList.contains('is-alt') === alt) {
+			state.pending = null;
+			return;
+		}
+		if (reduceMotion.matches) {
+			setAlt(btn, alt);
+			return;
+		}
+
+		const layer = buildPixels(btn);
+		const firstCell = layer?.firstElementChild as HTMLElement | null;
+		if (!layer || typeof firstCell?.animate !== 'function') {
+			setAlt(btn, alt);
+			return;
+		}
+
+		state.animating = true;
+		state.pending = null;
+		btn.classList.add('is-pixelating');
+
+		const total = readTotalMs(btn);
+		const visible = Math.min(PIXEL_VISIBLE_MS, total * 0.5);
+		const spread = Math.max(total - visible, 0);
+		const cells = Array.from(layer.children) as HTMLElement[];
+		const order = shuffle(cells.map((_, index) => index));
+		const step = cells.length > 1 ? spread / (cells.length - 1) : 0;
+
+		cells.forEach((cell, index) => {
+			cell.getAnimations().forEach((animation) => animation.cancel());
+			cell.animate(
+				[
+					{ opacity: 0 },
+					{ opacity: 1, offset: 0.2 },
+					{ opacity: 1, offset: 0.8 },
+					{ opacity: 0 },
+				],
+				{ duration: visible, delay: order[index] * step, easing: 'linear', fill: 'none' }
+			);
+		});
+		layer.classList.add('is-active');
+
+		window.setTimeout(() => setAlt(btn, alt), Math.round(total / 2));
+		window.setTimeout(() => {
+			layer.classList.remove('is-active');
+			btn.classList.remove('is-pixelating');
+			state.animating = false;
+			const pending = state.pending;
+			state.pending = null;
+			if (pending !== null && btn.classList.contains('is-alt') !== pending) {
+				requestAlt(btn, pending);
+			}
+		}, Math.round(total));
+	};
+
+	const cancelAnnounce = (state: PortraitState) => {
+		const info = state.announce;
+		if (!info) return;
+		info.cancelled = true;
+		window.clearTimeout(info.timer);
+		window.clearTimeout(info.settleTimer);
+		state.announce = null;
+	};
+
+	const runAnnounce = async (btn: HTMLButtonElement) => {
+		const state = states.get(btn);
+		if (!state) return;
+		if (state.pressed || btn.classList.contains('is-alt')) return;
+		if (reduceMotion.matches) return;
+		if (document.visibilityState !== 'visible') return;
+
+		const rect = btn.getBoundingClientRect();
+		if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+
+		try {
+			if (sessionStorage.getItem(ANNOUNCE_KEY)) return;
+			sessionStorage.setItem(ANNOUNCE_KEY, '1');
+		} catch {
+			// Storage unavailable: announce still runs once for this page load.
+		}
+
+		state.warm?.();
+		const altImage = btn.querySelector<HTMLImageElement>('.portrait-b');
+		if (altImage) {
+			try {
+				await altImage.decode();
+			} catch {
+				// Decode failure: proceed with the dissolve anyway.
+			}
+		}
+
+		const info = { timer: 0, settleTimer: 0, cancelled: false };
+		state.announce = info;
+		info.timer = window.setTimeout(() => {
+			if (info.cancelled || state.announce !== info) return;
+			requestAlt(btn, true);
+			info.settleTimer = window.setTimeout(() => {
+				if (info.cancelled || state.announce !== info) return;
+				state.announce = null;
+				if (btn.classList.contains('is-alt')) {
+					state.pressed = true;
+					btn.setAttribute('aria-pressed', 'true');
+				}
+			}, Math.round(readTotalMs(btn)) + 30);
+		}, ANNOUNCE_DELAY_MS);
+	};
 
 	portraitBtns.forEach((btn) => {
+		const state: PortraitState = {
+			animating: false,
+			pending: null,
+			pressed: btn.getAttribute('aria-pressed') === 'true',
+			warm: null,
+			announce: null,
+		};
+		states.set(btn, state);
+
 		btn.addEventListener('click', () => {
-			const isAlt = btn.classList.toggle('is-alt');
-			btn.setAttribute('aria-pressed', String(isAlt));
+			cancelAnnounce(state);
+			state.pressed = !state.pressed;
+			btn.setAttribute('aria-pressed', String(state.pressed));
+			requestAlt(btn, state.pressed);
+		});
+
+		btn.addEventListener('pointerenter', (event) => {
+			cancelAnnounce(state);
+			if (event.pointerType !== 'mouse') return;
+			requestAlt(btn, !state.pressed);
+		});
+
+		btn.addEventListener('pointerleave', (event) => {
+			if (event.pointerType !== 'mouse') return;
+			requestAlt(btn, state.pressed);
 		});
 
 		const altImage = btn.querySelector<HTMLImageElement>('.portrait-b');
-		const warmAltImage = () => {
+		const warm = () => {
+			buildPixels(btn);
 			if (!altImage) return;
 			altImage.loading = 'eager';
 			altImage.decode?.().catch(() => {});
 		};
-		btn.addEventListener('pointerenter', warmAltImage, { once: true, passive: true });
-		btn.addEventListener('focus', warmAltImage, { once: true });
-		btn.addEventListener('touchstart', warmAltImage, { once: true, passive: true });
+		state.warm = warm;
+		btn.addEventListener('pointerenter', warm, { once: true, passive: true });
+		btn.addEventListener('focus', warm, { once: true });
+		btn.addEventListener('touchstart', warm, { once: true, passive: true });
 	});
+
+	const startAnnounce = () => {
+		const btn = portraitBtns[0];
+		if (!btn) return;
+		if (document.visibilityState !== 'visible') {
+			document.addEventListener(
+				'visibilitychange',
+				() => {
+					if (document.visibilityState === 'visible') runAnnounce(btn);
+				},
+				{ once: true }
+			);
+			return;
+		}
+		runAnnounce(btn);
+	};
+
+	if (document.readyState === 'complete') {
+		window.setTimeout(startAnnounce, 0);
+	} else {
+		window.addEventListener('load', startAnnounce, { once: true });
+	}
 </script>
 
 <style>
@@ -199,22 +419,26 @@ const socials = [
 		opacity: 1;
 	}
 
-	@media (hover: hover) and (pointer: fine) {
-		.portrait-btn:hover .portrait-a {
-			opacity: 0;
-		}
+	.portrait-btn.is-pixelating .portrait-img {
+		transition: none;
+	}
 
-		.portrait-btn:hover .portrait-b {
-			opacity: 1;
-		}
+	.portrait-pixels {
+		position: absolute;
+		inset: 0;
+		z-index: 3;
+		display: none;
+		pointer-events: none;
+	}
 
-		.portrait-btn.is-alt:hover .portrait-a {
-			opacity: 1;
-		}
+	.portrait-pixels.is-active {
+		display: block;
+	}
 
-		.portrait-btn.is-alt:hover .portrait-b {
-			opacity: 0;
-		}
+	.portrait-pixels :global(.portrait-pixel) {
+		position: absolute;
+		background-color: var(--color-bg);
+		opacity: 0;
 	}
 
 	.hero-kicker {
@@ -440,6 +664,10 @@ const socials = [
 		.btn,
 		.social-link {
 			transition: none;
+		}
+
+		.portrait-pixels {
+			display: none !important;
 		}
 	}
 </style>

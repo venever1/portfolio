@@ -7,6 +7,7 @@ Konten aktual landing page (UI wajib bahasa Inggris). Tidak ada `[PLACEHOLDER]` 
 - Headline: Turning ideas into intelligent software.
 - Description (max 4 lines): Mechatronics & AI student at Universitas Pendidikan Indonesia specializing in Full-Stack Web Development, Machine Learning, and IoT. From building custom web platforms like the Auto 2000 Cikampek portal to developing award-winning AgroIoT solutions, I turn complex ideas into practical, user-focused technology.
 - Photo A / Photo B (same framing): C:\PROJECTVibeCoding\portfolio\public\images\Photo-Hero
+- Photo transition: pixel dissolve `12×12`, `400ms`, hover (desktop) / tap (mobile) / keyboard, tanpa hint teks; announce sekali per sesi saat load (A→B, tetap di B)
 - CV URL: `public/CV - Roven Angger Djuha Al Haq.pdf` (tombol `View Resume`, buka di tab baru)
 - Buttons: primary `View Resume` (CV PDF, tab baru, `rel="noopener noreferrer"`), secondary `Contact Me` (`#contact`)
 

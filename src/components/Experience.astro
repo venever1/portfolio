@@ -34,10 +34,10 @@ const moreLabel = `View ${certifications.length - visibleCount} More Certificati
 	<div class="section-container experience-inner">
 		<div class="experience-cols">
 			<div class="experience-list">
-				<h2 id="heading-experience" class="col-title">Experience</h2>
+				<h2 id="heading-experience" class="col-title" data-reveal>Experience</h2>
 				{
-					experiences.map((exp) => (
-						<article class="experience-item">
+					experiences.map((exp, index) => (
+						<article class="experience-item" data-reveal={80 + index * 80}>
 							<h3 class="experience-role">{exp.role}</h3>
 							<p class="experience-org">{exp.organization}</p>
 							<p class="experience-period">{exp.period}</p>
@@ -47,7 +47,7 @@ const moreLabel = `View ${certifications.length - visibleCount} More Certificati
 				}
 			</div>
 
-			<div class="certifications" role="group" aria-labelledby="heading-certifications">
+			<div class="certifications" role="group" aria-labelledby="heading-certifications" data-reveal="80">
 				<h3 id="heading-certifications" class="col-title">Certifications</h3>
 				<ul class="certifications-list" id="certifications-list">
 					{

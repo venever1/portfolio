@@ -211,3 +211,33 @@ html.is-theme-transitioning::view-transition-new(root) {
 		mask-image: none;
 	}
 }
+
+/* Scroll reveal: fade + rise once per element, triggered by IntersectionObserver.
+   Only hides content when JS is available and reduced motion is not requested. */
+html.reveal-ready [data-reveal] {
+	opacity: 0;
+	transform: translateY(16px);
+}
+
+html.reveal-ready [data-reveal].is-visible {
+	animation: scroll-reveal var(--duration-scroll-reveal) var(--ease-out) var(--reveal-delay, 0ms) both;
+}
+
+@keyframes scroll-reveal {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.reveal-ready [data-reveal] {
+		opacity: 1 !important;
+		transform: none !important;
+		animation: none !important;
+	}
+}

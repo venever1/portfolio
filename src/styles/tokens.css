@@ -195,6 +195,7 @@
 	/* Motion */
 	--duration-toggle: 200ms;
 	--duration-reveal: 600ms;
+	--duration-scroll-reveal: 500ms;
 	--duration-portrait: 250ms;
 	--duration-portrait-pixel: 400ms;
 	--portrait-grid: 12;

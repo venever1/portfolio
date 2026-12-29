@@ -9,14 +9,14 @@ const metrics = [
 
 <section id="about" class="about" aria-labelledby="heading-about">
 	<div class="about-inner section-container">
-		<div class="about-header">
+		<div class="about-header" data-reveal>
 			<h2 id="heading-about" class="about-title">About</h2>
 			<a href="#experience" class="about-link">
 				View Experience<span aria-hidden="true"> →</span>
 			</a>
 		</div>
 
-		<p class="about-bio">
+		<p class="about-bio" data-reveal="80">
 			I’m Roven Angger Djuha Al Haq, a Mechatronics and Artificial Intelligence student at
 			Universitas Pendidikan Indonesia specializing in full-stack web development, machine
 			learning, and IoT. From building custom web platforms like the Auto 2000 Cikampek portal to
@@ -28,8 +28,8 @@ const metrics = [
 
 		<ul class="about-metrics">
 			{
-				metrics.map((metric) => (
-					<li class="metric">
+				metrics.map((metric, index) => (
+					<li class="metric" data-reveal={120 + index * 80}>
 						<p class="metric-value">{metric.value}</p>
 						<p class="metric-label">{metric.label}</p>
 					</li>

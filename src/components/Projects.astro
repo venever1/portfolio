@@ -110,7 +110,7 @@ const moreLabel = `View ${extraCount} More Projects`;
 ---
 <section id="projects" class="projects" aria-labelledby="heading-projects">
 	<div class="section-container projects-inner">
-		<h2 id="heading-projects" class="projects-title">Projects</h2>
+		<h2 id="heading-projects" class="projects-title" data-reveal>Projects</h2>
 
 		<div class="projects-grid" id="projects-grid">
 			{
@@ -118,6 +118,7 @@ const moreLabel = `View ${extraCount} More Projects`;
 					<article
 						class="project"
 						data-project-item
+						data-reveal={Math.min(index, 3) * 80}
 						hidden={index >= visibleCount ? true : undefined}
 					>
 						<div class="project-media" data-fit={project.fit}>
@@ -173,7 +174,7 @@ const moreLabel = `View ${extraCount} More Projects`;
 			}
 		</div>
 
-		<div class="projects-more">
+		<div class="projects-more" data-reveal="160">
 			<button
 				type="button"
 				class="view-more"
